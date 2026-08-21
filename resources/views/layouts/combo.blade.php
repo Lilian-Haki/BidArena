@@ -8,11 +8,9 @@
     @livewireStyles
 </head>
 <body class="flex flex-col min-h-screen">
-    <!-- <livewire:components.header />   -->
     <main class="flex-1">
         {{ $slot }}
     </main>
-    <!-- <livewire:components.footer /> -->
 
     @livewireScripts
 </body>

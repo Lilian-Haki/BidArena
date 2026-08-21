@@ -11,9 +11,7 @@
         @livewireStyles
     </head>
     <body>
-         @include('components.header')
         {{ $slot }}
-        @include('components.footer')
         @livewireScripts
         
     </body>

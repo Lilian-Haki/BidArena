@@ -1,12 +1,3 @@
-<?php
-
-use Livewire\Component;
-
-new class extends Component
-{
-    //
-};
-?>
 <div>
     <!DOCTYPE html>
 
@@ -32,14 +23,15 @@ new class extends Component
   </style>
 <!-- END: Scripts and Styles -->
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
+<x-header></x-header>
+<body class="bg-gray-100 text-gray-800 font-sans">
 <!-- BEGIN: MainHeader -->
 
 <!-- END: MainHeader -->
 <main class="container mx-auto px-4 py-6">
 <!-- BEGIN: HeroSection -->
 <section class="relative overflow-hidden h-[400px] mb-12" data-purpose="hero-slider">
-<img alt="Featured Property" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLGTud3pH0Fj6CBTwmuraJ4IPu5XvLBKfnXDDnXNG2oxWdIQ8eVSwkKV1DXF5BNv0SHUz7GBONijvbkRHY8HXMtamDkm45JCymw5t9BDJE24nRpKZ3g8HWRtENCZDKqMzg1dlg5cGgo_hTcZ75g0pYQD1yT3QmJtiYeaRTP3PYgynIqSRkwl2ZKv7hhW4DTfY4llX_2tivDNvyyYOt5K_9hfFE5jOmU5xO9TAy6TPHZljFkGnLUWqweId8pudUK5TnG9g1JP2MFoo"/>
+<img alt="Featured Listing" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLGTud3pH0Fj6CBTwmuraJ4IPu5XvLBKfnXDDnXNG2oxWdIQ8eVSwkKV1DXF5BNv0SHUz7GBONijvbkRHY8HXMtamDkm45JCymw5t9BDJE24nRpKZ3g8HWRtENCZDKqMzg1dlg5cGgo_hTcZ75g0pYQD1yT3QmJtiYeaRTP3PYgynIqSRkwl2ZKv7hhW4DTfY4llX_2tivDNvyyYOt5K_9hfFE5jOmU5xO9TAy6TPHZljFkGnLUWqweId8pudUK5TnG9g1JP2MFoo"/>
 <div class="absolute inset-0 hero-gradient flex flex-col justify-center px-12 text-white">
 <h2 class="text-3xl font-bold mb-2">3 BEDROOM APARTMENT<br/>KAHAWA WEST (HSE-B34-0045)</h2>
 <p class="text-xl mb-6">08 OCT, 2024 AT 3.45PM</p>
@@ -56,6 +48,47 @@ new class extends Component
 </div>
 </section>
 <!-- END: HeroSection -->
+
+<!-- Top Bar -->
+<div class=" container mx-auto w-full px-4 py-6 flex justify-center gap-10 text-md font-medium text-gray-600">
+<a class="hover:text-brand-teal" href="#">All</a>
+<a class="hover:text-brand-teal" href="#">Categories</a>
+<a class="hover:text-brand-teal" href="#">Location Search</a>
+<a class="hover:text-brand-teal" href="#">New Listing</a>
+<a class="hover:text-brand-teal" href="#">Closing Today</a>
+</div>
+
+@if ($selectedListing)
+<section class="mb-12 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <div class="grid gap-6 md:grid-cols-2">
+        <div class="overflow-hidden rounded-lg bg-gray-100">
+            <img src="{{ $selectedListing['image'] ?? '' }}" alt="{{ $selectedListing['name'] ?? 'Selected listing' }}" class="h-full w-full object-cover" />
+        </div>
+        <div>
+            <p class="mb-2 text-xs font-bold uppercase tracking-wide text-[#1b75bb]">
+                {{ $selectedListing['detail_code'] ?? 'Listing Code' }}
+            </p>
+            <h3 class="mb-3 text-2xl font-bold text-gray-900">
+                {{ $selectedListing['detail_title'] ?? $selectedListing['name'] ?? 'Listing details' }}
+            </h3>
+            <p class="mb-2 text-sm font-medium text-gray-600">{{ $selectedListing['location_detail'] ?? $selectedListing['location'] ?? '' }}</p>
+            <p class="mb-4 text-xl font-bold text-gray-900">
+                {{ $selectedListing['reserve_price'] ?? 'Reserve price unavailable' }}
+                @if (!empty($selectedListing['price_usd']))
+                    <span class="ml-2 text-sm font-medium text-[#1b75bb]">{{ $selectedListing['price_usd'] }}</span>
+                @endif
+            </p>
+            <p class="text-sm leading-6 text-gray-700">{{ $selectedListing['description'] ?? '' }}</p>
+            <div class="mt-5 flex gap-3">
+                <button type="button" wire:click="clearSelection" class="rounded bg-gray-700 px-4 py-2 text-xs font-bold uppercase text-white hover:bg-gray-800">
+                    Close Details
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+@endif
+
 <!-- BEGIN: PropertyListingGrid -->
 <section class="mb-12">
 <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
@@ -147,72 +180,54 @@ new class extends Component
 <!-- END: BannerSection -->
 <!-- BEGIN: UpcomingAuctions -->
 <section class="mb-12">
-<h3 class="text-2xl font-bold mb-6">Upcoming Auctions</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-<!-- Reusing Card Layout (Visual only for layout demo) -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZR3z4k8PUcE0_ECYvH312PrDbiyiqNqeIBoU5EOCRoysVxCGx9vQDtSLZGGgJOIB3PYbYk6_M_wi3KUm6197D8dWWejit9crGjLJgJViczz-t4kuNN5P6mTDWiq7-iG85G_I1YrpCKOdu-gHS08tRDj0vMc2o6CntH07MkUqRvIbRzYWhDbHLJSsDbJMaYN1bPF3spbBCL-Cy-0Qjmcr22ur45ipWvgd3Cv5mj391Xl1nXGQJYI4odhScQlS8Yy7XLbBGt3ZyZlg"/></div>
-<div class="p-4">
-<span class="text-red-600 text-xs font-bold block mb-1">8 Days Left</span>
-<div class="flex flex-col gap-2">
-<div>
-<h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4>
-<p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 11th Oct, 2024</p>
-</div>
-<div>
-<button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button>
-</div>
-</div>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsA7edsN4s4nqt5nImdKqmsRAVvRfTjUpMeX6f4--kwuaE7BU4mJ9Zo5otGN-_Avcykyj5IeNOD9skG6qBW07OIkn5nEBhbFJuwUvKxWs2YY4ORhy3teD-rqtrF2ATbpJZth9YtafPmrua7TH0mIfBnDC6PdcGpig0dRNl9gPXbFlRYJjHgErNwO2iwLX_WiyQTfMafDBQ5ADV037jH1p7MgvW0QLcFMSJ6VV0Cd_s7j_MSrUSIH4AN6gIoAu-yd6bT5MeHzk9QwM"/></div>
-<div class="p-4"><span class="text-red-600 text-xs font-bold block mb-1">9 Days Left</span><h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4><p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 12th Oct, 2024</p><button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button></div>
-</div>
-<!-- Card 3 -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT5u0T-tqbNfOn1rhpkeLFN1dlgD4NmZTEDnxIzOkpmLUgaCy3fQzEcAmzJJ4rCsd5PYQHxi0LXlbSe9Wcwvo_oMTpEXgfY7C8F5if_kAq3eKfjNGdGLRq9xduMb02GFKbrwgHH-WdFHRw2VtimwfB1m2YNZffSYtTV2RltLx8NiQuF4GGqBd_QsTXLgzsJiYBm4oTmQt0arN9Iq2ZEkQKiYAOim__5Yo7VuJb159sV-jSNrf-e9uNMSH-27LIdlLxAeY4Nq-p3GA"/></div>
-<div class="p-4"><span class="text-red-600 text-xs font-bold block mb-1">10 Days Left</span><h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4><p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 13th Oct, 2024</p><button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button></div>
-</div>
-<!-- Card 4 -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjfj9SAg-ST_T_DSyBV6AqJo95SKxpCD5e2kwxO3A6uCqa029901aRNfrpi0EfCxK8b2_SsxhH8VwlI3yEEuuFRqTtYNiM49jiLG1L-gjP5t0IcolyNS84fSRVOJNr4JAwSAm9Grf97MBAih7PsqkzqGrv9Sib9ccf8cpPTzRN0k8S9xRRCd90uvgGMmyxi8oTonWbRJJyhcepcA_K-j9DuqmYElCTbFwDQkvcJ2GMBGUh4I5RS-5l1luPYLFIXjI2YSde8cgkU-4"/></div>
-<div class="p-4"><span class="text-red-600 text-xs font-bold block mb-1">10 Days Left</span><h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4><p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 13th Oct, 2024</p><button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button></div>
-</div>
-</div>
+    <h3 class="text-2xl font-bold mb-6">Upcoming Auctions</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        @foreach ($upcomingListings as $listing)
+            <div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
+                <div class="h-48 bg-gray-200">
+                    <img class="w-full h-full object-cover" src="{{ $listing['image'] }}" alt="{{ $listing['title'] }}" />
+                </div>
+                <div class="p-4">
+                    <span class="text-red-600 text-xs font-bold block mb-1">{{ $listing['days_left'] }}</span>
+                    <div class="flex flex-col gap-2">
+                        <div>
+                            <h4 class="font-bold text-sm line-clamp-2 mb-2">{{ $listing['title'] }}</h4>
+                            <p class="text-xs text-gray-500 mb-4">{{ $listing['subtitle'] }}<br/>Start: {{ $listing['start_date'] }}<br/>End: {{ $listing['end_date'] }}</p>
+                        </div>
+                        <div>
+                            <button type="button" wire:click="showListing({{ $listing['id'] }})" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
+                                <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+                                MORE DETAILS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
 </section>
 <!-- END: UpcomingAuctions -->
  <!-- BEGIN: EndingSoon -->
 <section class="mb-12">
-<h3 class="text-2xl font-bold mb-6">Ending Soon</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-<!-- Reusing Card Layout (Visual only for layout demo) -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZR3z4k8PUcE0_ECYvH312PrDbiyiqNqeIBoU5EOCRoysVxCGx9vQDtSLZGGgJOIB3PYbYk6_M_wi3KUm6197D8dWWejit9crGjLJgJViczz-t4kuNN5P6mTDWiq7-iG85G_I1YrpCKOdu-gHS08tRDj0vMc2o6CntH07MkUqRvIbRzYWhDbHLJSsDbJMaYN1bPF3spbBCL-Cy-0Qjmcr22ur45ipWvgd3Cv5mj391Xl1nXGQJYI4odhScQlS8Yy7XLbBGt3ZyZlg"/></div>
-<div class="p-4">
-<span class="text-red-600 text-xs font-bold block mb-1">8 Days Left</span>
-<h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4>
-<p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 11th Oct, 2024</p>
-<button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsA7edsN4s4nqt5nImdKqmsRAVvRfTjUpMeX6f4--kwuaE7BU4mJ9Zo5otGN-_Avcykyj5IeNOD9skG6qBW07OIkn5nEBhbFJuwUvKxWs2YY4ORhy3teD-rqtrF2ATbpJZth9YtafPmrua7TH0mIfBnDC6PdcGpig0dRNl9gPXbFlRYJjHgErNwO2iwLX_WiyQTfMafDBQ5ADV037jH1p7MgvW0QLcFMSJ6VV0Cd_s7j_MSrUSIH4AN6gIoAu-yd6bT5MeHzk9QwM"/></div>
-<div class="p-4"><span class="text-red-600 text-xs font-bold block mb-1">9 Days Left</span><h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4><p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 12th Oct, 2024</p><button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button></div>
-</div>
-<!-- Card 3 -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT5u0T-tqbNfOn1rhpkeLFN1dlgD4NmZTEDnxIzOkpmLUgaCy3fQzEcAmzJJ4rCsd5PYQHxi0LXlbSe9Wcwvo_oMTpEXgfY7C8F5if_kAq3eKfjNGdGLRq9xduMb02GFKbrwgHH-WdFHRw2VtimwfB1m2YNZffSYtTV2RltLx8NiQuF4GGqBd_QsTXLgzsJiYBm4oTmQt0arN9Iq2ZEkQKiYAOim__5Yo7VuJb159sV-jSNrf-e9uNMSH-27LIdlLxAeY4Nq-p3GA"/></div>
-<div class="p-4"><span class="text-red-600 text-xs font-bold block mb-1">10 Days Left</span><h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4><p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 13th Oct, 2024</p><button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button></div>
-</div>
-<!-- Card 4 -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjfj9SAg-ST_T_DSyBV6AqJo95SKxpCD5e2kwxO3A6uCqa029901aRNfrpi0EfCxK8b2_SsxhH8VwlI3yEEuuFRqTtYNiM49jiLG1L-gjP5t0IcolyNS84fSRVOJNr4JAwSAm9Grf97MBAih7PsqkzqGrv9Sib9ccf8cpPTzRN0k8S9xRRCd90uvgGMmyxi8oTonWbRJJyhcepcA_K-j9DuqmYElCTbFwDQkvcJ2GMBGUh4I5RS-5l1luPYLFIXjI2YSde8cgkU-4"/></div>
-<div class="p-4"><span class="text-red-600 text-xs font-bold block mb-1">10 Days Left</span><h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4><p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 13th Oct, 2024</p><button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button></div>
-</div>
-</div>
+    <h3 class="text-2xl font-bold mb-6">Ending Soon</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        @foreach ($endingListings as $listing)
+            <div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
+                <div class="h-48 bg-gray-200">
+                    <img class="w-full h-full object-cover" src="{{ $listing['image'] }}" alt="{{ $listing['title'] }}" />
+                </div>
+                <div class="p-4">
+                    <span class="text-red-600 text-xs font-bold block mb-1">{{ $listing['days_left'] }}</span>
+                    <h4 class="font-bold text-sm line-clamp-2 mb-2">{{ $listing['title'] }}</h4>
+                    <p class="text-xs text-gray-500 mb-4">{{ $listing['subtitle'] }}<br/>Start: {{ $listing['start_date'] }}<br/>End: {{ $listing['end_date'] }}</p>
+                    <button type="button" wire:click="showListing({{ $listing['id'] }})" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
+                        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+                        MORE DETAILS
+                    </button>
+                </div>
+            </div>
+        @endforeach
+    </div>
 </section>
 <!-- END: EndingSoon -->
 
@@ -229,26 +244,25 @@ new class extends Component
 <!-- END: LiveAuctionBanner -->
 <!-- BEGIN: SavedForLater -->
 <section class="mb-12">
-<h3 class="text-2xl font-bold mb-6">Saved for later</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-<!-- Reusing cards to fill layout as per image -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyxQsP9jxfSb8BVkktl8ntmhlxlBI8kKh1Du4obrRneq_Y-NW8bVmpdbW81UvMH2fdKXzfVCVlT7fMAQAnqlEo3ZBwU7uvSVUVkazX7zoTCwJ_Po0CWYN8oO4hYRWGDTM6VaA0uNJ98Oapoa7dh7eAU7wY63x7BP8TxGre6U4uoufff4b5jFDl6tAv3gQyO_VNwtvjk9_erRdIKKqB5zpD7tBGE4O9Gr8LAENhZqhtX_obF1UYH7Bqbv8L1QfbbxTep3EtFemck4U"/></div>
-<div class="p-4"><span class="text-red-600 text-xs font-bold block mb-1">3 Days Left</span><h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4><p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 5th Oct, 2024</p><button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button></div>
-</div>
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIOLj_MNx3x-gyW58ffr_9GxHCcxs93d7JVq5aU2Xig60WiCZMd74CBqKbZn3OBt2SRdzWl2h4O0TkurfZL5AO85kAdLAUbfpUn9wbyRGq5qTWwiytg75JSczUuOCTkIw-SZjWHX9XnsogP2rxYVJ6Vn_2b22bKjSMWRdyMmDv5zIWS0i_2cXC1-p9KqVVgYPt5Mesm9ojUX8QqAD_NkPToQ6xNzdmJ8rw139myjkrHU4__MHpbmR2tx8WlfH_SFu7P7hdQt4mYuk"/></div>
-<div class="p-4"><span class="text-red-600 text-xs font-bold block mb-1">2 Days Left</span><h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4><p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 5th Oct, 2024</p><button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button></div>
-</div>
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzWUWFpbWgTXglgJdtDBEaKOD7OJ2aQHPIC32e6iJoslYJDexACcLHQh0C0YSafDaswG3FLCU2O91YIoTcVYPeN9BfP3qp6EOJ_x_l4eVScZofXPNTI2ew4eDyaPoa7wOt6L0tltEe9S1-AJXUh6Ltiw0WoXs_Vxq3NQcJ6UoF3-tEZu6839VoXan70mNXZsDAXqwhCGUm1HOW8DoVGfUmXNXDQHFmLTCLjlDwgh3SjvEYtjphkeX3UV9o8TfkSphqWB4XkDkZV00"/></div>
-<div class="p-4"><span class="text-red-600 text-xs font-bold block mb-1">5 Days Left</span><h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4><p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 5th Oct, 2024</p><button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button></div>
-</div>
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="h-48 bg-gray-200"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD09rvZ-I6KgP0ziD3wv_a9TrRzrSwi_g958XB98ianf6m9jkzTaclf_HGBAbo41-fiWlFUH_yYLieQ7UPOwat9AMdgAk9VGjVzlt5gAE-uJQOnY2E5mZfPHEdQn0ZqzR2YSMZSdnJdVo7DpaqSaXcm7l7Tihd3ZhxlV3ZX-DfWLWcfrA77l1JXAPUelmUNlQx4NweF7Qk6TrnBrn5Lx8Dq1SpD9LWMl0WFZbb05TVAlX8Hr-T542-CJrCFXf8A78a0WNSkyxe5O1A"/></div>
-<div class="p-4"><span class="text-red-600 text-xs font-bold block mb-1">7 Days Left</span><h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, own compound, all ensuite</h4><p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 10th Oct, 2024</p><button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>MORE DETAILS</button></div>
-</div>
-</div>
+    <h3 class="text-2xl font-bold mb-6">Saved for later</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        @foreach ($savedListings as $listing)
+            <div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
+                <div class="h-48 bg-gray-200">
+                    <img class="w-full h-full object-cover" src="{{ $listing['image'] }}" alt="{{ $listing['title'] }}" />
+                </div>
+                <div class="p-4">
+                    <span class="text-red-600 text-xs font-bold block mb-1">{{ $listing['days_left'] }}</span>
+                    <h4 class="font-bold text-sm line-clamp-2 mb-2">{{ $listing['title'] }}</h4>
+                    <p class="text-xs text-gray-500 mb-4">{{ $listing['subtitle'] }}<br/>Start: {{ $listing['start_date'] }}<br/>End: {{ $listing['end_date'] }}</p>
+                    <button type="button" wire:click="showListing({{ $listing['id'] }})" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
+                        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+                        MORE DETAILS
+                    </button>
+                </div>
+            </div>
+        @endforeach
+    </div>
 </section>
 <!-- END: SavedForLater -->
 </main>

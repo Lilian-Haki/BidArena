@@ -1,13 +1,13 @@
 <!-- BEGIN: MainHeader -->
  <div class="bg-white">
-<header class="shadow-md border-b border-gray-200">
+<header class="shadow-md border-b border-gray-200 py-4">
 <!-- Top Bar -->
-<div class="container mx-auto px-4 py-2 flex justify-end gap-6 text-xs font-medium text-gray-600">
+<!-- <div class="container mx-auto px-4 py-2 flex justify-end gap-6 text-xs font-medium text-gray-600">
 <a class="hover:text-brand-teal" href="#">Online Auctions</a>
 <a class="hover:text-brand-teal" href="#">Live Auctions</a>
 <a class="hover:text-brand-teal" href="#">Tenders</a>
 <a class="hover:text-brand-teal" href="#">Contact Us</a>
-</div>
+</div> -->
 <!-- Main Header Content -->
 <div class="container mx-auto px-4 py-4 flex items-center justify-between">
 <div class="flex items-center gap-8 flex-1">
@@ -37,7 +37,7 @@
 </header>
 
 <!-- Sub Navigation -->
-<nav class="container mx-auto">
+<!-- <nav class="container mx-auto">
 <ul class="flex items-center justify-center gap-12 py-3 text-sm font-medium text-gray-500">
 <li class="border-b-2 border-brand-teal text-brand-teal pb-1 px-2 cursor-pointer">All</li>
 <li class="hover:text-brand-teal cursor-pointer">Categories</li>
@@ -45,6 +45,6 @@
 <li class="hover:text-brand-teal cursor-pointer">New Listing</li>
 <li class="hover:text-brand-teal cursor-pointer">Closing Today</li>
 </ul>
-</nav>
+</nav> -->
 </div>
 <!-- END: MainHeader -->
