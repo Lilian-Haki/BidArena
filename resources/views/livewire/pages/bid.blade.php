@@ -47,45 +47,10 @@ new class extends Component
     }
   </style>
 </head>
+<x-subheader></x-subheader>
+<x-header></x-header>
+
 <body class="bg-gray-50 font-sans">
-<!-- BEGIN: MainHeader -->
-<header class="bg-white border-b border-gray-200 sticky top-0 z-40">
-<div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-<!-- Logo and Search -->
-<div class="flex items-center gap-8 flex-1">
-<div class="flex items-center gap-2">
-<div class="bg-bid-blue p-1 rounded">
-<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</div>
-<span class="font-bold text-xl text-bid-blue">AGILE</span>
-</div>
-<div class="relative max-w-md w-full">
-<input class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-bid-blue focus:border-bid-blue" placeholder="Search items..." type="text"/>
-<div class="absolute left-3 top-2.5 text-gray-400">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</div>
-</div>
-</div>
-<!-- User Actions -->
-<div class="flex items-center gap-4 text-sm font-medium">
-<div class="flex items-center gap-1">
-<svg class="w-5 h-5 text-gray-600" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path></svg>
-</div>
-<button class="text-gray-700 hover:text-bid-blue">Log Out</button>
-</div>
-</div>
-<!-- Secondary Nav -->
-<nav class="bg-white border-t border-gray-100">
-<div class="max-w-7xl mx-auto px-4 py-2 flex gap-8 text-xs font-semibold text-gray-600 uppercase tracking-wider">
-<a class="text-bid-blue border-b-2 border-bid-blue pb-1" href="#">All</a>
-<a class="hover:text-bid-blue" href="#">Categories</a>
-<a class="hover:text-bid-blue" href="#">Location Search</a>
-<a class="hover:text-bid-blue" href="#">New Listing</a>
-<a class="hover:text-bid-blue" href="#">Online Auctions</a>
-</div>
-</nav>
-</header>
-<!-- END: MainHeader -->
 <!-- BEGIN: ContentArea -->
 <main class="max-w-7xl mx-auto px-4 py-6">
 <!-- Breadcrumbs -->

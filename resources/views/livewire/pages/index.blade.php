@@ -23,7 +23,9 @@
   </style>
 <!-- END: Scripts and Styles -->
 </head>
+<x-subheader></x-subheader>
 <x-header></x-header>
+
 <body class="bg-gray-100 text-gray-800 font-sans">
 <!-- BEGIN: MainHeader -->
 
@@ -50,13 +52,7 @@
 <!-- END: HeroSection -->
 
 <!-- Top Bar -->
-<div class=" container mx-auto w-full px-4 py-6 flex justify-center gap-10 text-md font-medium text-gray-600">
-<a class="hover:text-brand-teal" href="#">All</a>
-<a class="hover:text-brand-teal" href="#">Categories</a>
-<a class="hover:text-brand-teal" href="#">Location Search</a>
-<a class="hover:text-brand-teal" href="#">New Listing</a>
-<a class="hover:text-brand-teal" href="#">Closing Today</a>
-</div>
+<x-categories></x-categories>
 
 @if ($selectedListing)
 <section class="mb-12 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
@@ -271,5 +267,7 @@
 <div class="fixed bottom-6 right-6 w-12 h-12 bg-purple-600 rounded-full shadow-lg flex items-center justify-center text-white font-bold text-lg cursor-pointer hover:bg-purple-700 transition-colors z-[100]">
     D
   </div>
-</body></html>
+</body>
+<x-footer></x-footer>
+</html>
 </div>

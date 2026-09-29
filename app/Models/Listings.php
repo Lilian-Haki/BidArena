@@ -12,6 +12,7 @@ class Listings extends Model
         'image',
         'name',
         'description',
+        'category',
         'location',
         'start_date',
         'end_date',

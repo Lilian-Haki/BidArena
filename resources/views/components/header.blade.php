@@ -1,13 +1,6 @@
 <!-- BEGIN: MainHeader -->
  <div class="bg-white">
 <header class="shadow-md border-b border-gray-200 py-4">
-<!-- Top Bar -->
-<!-- <div class="container mx-auto px-4 py-2 flex justify-end gap-6 text-xs font-medium text-gray-600">
-<a class="hover:text-brand-teal" href="#">Online Auctions</a>
-<a class="hover:text-brand-teal" href="#">Live Auctions</a>
-<a class="hover:text-brand-teal" href="#">Tenders</a>
-<a class="hover:text-brand-teal" href="#">Contact Us</a>
-</div> -->
 <!-- Main Header Content -->
 <div class="container mx-auto px-4 py-4 flex items-center justify-between">
 <div class="flex items-center gap-8 flex-1">
@@ -29,22 +22,46 @@
 </div>
 </div>
 <!-- Auth Actions -->
+<!-- Auth Actions -->
 <div class="flex items-center gap-4">
-<button class="text-sm font-semibold bg-gray-200 px-6 py-2 rounded text-brand-teal hover:bg-gray-400"><a href="/login" wire:navigate class="text-inherit no-underline">Log In</a></button>
-<button class="bg-[#1a6f8a] hover:bg-[#135570] text-white px-6 py-2 rounded text-sm font-semibold hover:bg-brand-darkTeal"><a href="/register" wire:navigate class="text-inherit no-underline">Register</a></button>
+
+    @guest
+        <!-- User is NOT logged in -->
+        <a href="/login"
+           wire:navigate
+           class="text-sm font-semibold bg-gray-200 px-6 py-2 rounded text-[#1a6f8a] hover:bg-gray-300">
+            Log In
+        </a>
+
+        <a href="/register"
+           wire:navigate
+           class="bg-[#1a6f8a] hover:bg-[#135570] text-white px-6 py-2 rounded text-sm font-semibold">
+            Register
+        </a>
+    @endguest
+
+
+    @auth
+        <!-- User IS logged in -->
+
+        <a href="/profile"
+           wire:navigate
+           class="text-sm font-semibold text-[#1a6f8a] hover:text-[#135570]">
+            Profile
+        </a>
+
+        <form method="POST" action="/logout">
+            @csrf
+
+            <button type="submit"
+                    class="bg-[#1a6f8a] hover:bg-[#135570] text-white px-6 py-2 rounded text-sm font-semibold">
+                Logout
+            </button>
+        </form>
+    @endauth
+
 </div>
 </div>
 </header>
-
-<!-- Sub Navigation -->
-<!-- <nav class="container mx-auto">
-<ul class="flex items-center justify-center gap-12 py-3 text-sm font-medium text-gray-500">
-<li class="border-b-2 border-brand-teal text-brand-teal pb-1 px-2 cursor-pointer">All</li>
-<li class="hover:text-brand-teal cursor-pointer">Categories</li>
-<li class="hover:text-brand-teal cursor-pointer">Location Search</li>
-<li class="hover:text-brand-teal cursor-pointer">New Listing</li>
-<li class="hover:text-brand-teal cursor-pointer">Closing Today</li>
-</ul>
-</nav> -->
 </div>
 <!-- END: MainHeader -->

@@ -1,5 +1,5 @@
 <!-- BEGIN: MainFooter -->
-<footer class="bg-brand text-white py-12">
+<footer class="bg-[#0e5d7a] text-white py-12">
 <div class="mx-auto px-40">
 <!-- Footer Logo and Branding -->
 <div class="flex items-center gap-4 mb-10 pb-6 border-b border-white/20">
@@ -31,7 +31,7 @@
 </ul>
 </div>
 <!-- Company -->
-<div data-purpose="footer-column">
+<div data-purpose="footer-column flex flex-col">
 <h3 class="footer-heading text-[20px]">Company</h3>
 <a class="footer-link" href="#">About</a>
 <a class="footer-link" href="#">Contact</a>

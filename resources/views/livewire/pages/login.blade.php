@@ -65,6 +65,11 @@ new class extends Component
     }
   </style>
 </head>
+
+<x-subheader></x-subheader>
+<x-header></x-header>
+<x-categories></x-categories>
+
 <body class="bg-gray-50 flex flex-col min-h-screen">
 <!-- BEGIN: MainContent -->
 <main class="flex-grow flex flex-col items-center py-28 px-4 mb-">
@@ -75,17 +80,17 @@ new class extends Component
 <p class="text-sm text-gray-600">Sign in now for great values at Agile BidHub</p>
 </div>
 <!-- Form Inputs -->
-<form action="#" class="space-y-4" method="POST">
+<form wire:submit.prevent="login" class="space-y-4">
 <div class="input-group">
 <div class="relative border border-gray-300 rounded-lg p-3 focus-within:border-brand focus-within:ring-1 focus-within:ring-brand">
 <label for="username">Username</label>
-<input class="block w-full border-0 p-0 text-gray-900 placeholder-gray-400 focus:ring-0 sm:text-sm" id="username" name="username" placeholder="Your username" type="text"/>
+<input wire:model.defer="username" class="block w-full border-0 p-0 text-gray-900 placeholder-gray-400 focus:ring-0 sm:text-sm" id="username" name="username" placeholder="Your username or email" type="text"/>
 </div>
 </div>
 <div class="input-group">
 <div class="relative border border-gray-300 rounded-lg p-3 focus-within:border-brand focus-within:ring-1 focus-within:ring-brand">
 <label for="password">Password</label>
-<input class="block w-full border-0 p-0 text-gray-900 placeholder-gray-400 focus:ring-0 sm:text-sm" id="password" name="password" placeholder="Enter Password" type="password"/>
+<input wire:model.defer="password" class="block w-full border-0 p-0 text-gray-900 placeholder-gray-400 focus:ring-0 sm:text-sm" id="password" name="password" placeholder="Enter Password" type="password"/>
 </div>
 </div>
 <div class="flex items-center">
@@ -111,5 +116,13 @@ new class extends Component
 </div>
 </main>
 <!-- END: MainContent -->
-</body></html>
+<script>
+  window.addEventListener('login-success', function (e) {
+    // Redirect to home or reload to show authenticated state
+    window.location.href = '/';
+  });
+</script>
+</body>
+<x-footer></x-footer>
+</html>
 </div>

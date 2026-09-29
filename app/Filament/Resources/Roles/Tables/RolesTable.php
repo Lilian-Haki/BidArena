@@ -7,7 +7,6 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
-use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 
 class RolesTable
@@ -17,9 +16,6 @@ class RolesTable
         return $table
             ->columns([
                 //
-            ])
-            ->filters([
-                TrashedFilter::make(),
             ])
             ->recordActions([
                 EditAction::make(),
