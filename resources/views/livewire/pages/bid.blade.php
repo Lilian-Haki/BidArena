@@ -80,24 +80,27 @@ new class extends Component
 <!-- Property Info & Bidding Details -->
 <section>
 <h1 class="text-2xl font-bold text-gray-800 leading-tight">
-          3 Bedroom Bungalow: Fully furnished, all ensuite. (HSE-123-0985)
+          {{ $listing?->name ?: '3 Bedroom Bungalow: Fully furnished, all ensuite.' }} ({{ $listing?->property_document ?: 'HSE-123-0985' }})
         </h1>
 <div class="mt-4 space-y-2">
 <div class="flex flex-col">
 <span class="text-xs text-gray-500 font-semibold uppercase">Reserve Price</span>
-<span class="text-xl font-bold text-gray-900 leading-none">Kes. 13M <span class="text-sm font-normal text-blue-500 ml-2">USD 130,000</span></span>
+<span class="text-xl font-bold text-gray-900 leading-none">{{ $listing?->reserve_price ?: 'Kes. 13M' }}</span>
 </div>
 <div class="bg-gray-50 p-3 rounded border border-gray-100">
 <p class="text-xs font-semibold text-gray-600 uppercase mb-1">Closes:</p>
-<p class="text-sm text-red-600 font-bold">1d 12h (Sep 24, 2024 03:10 PM EAT)</p>
+<p class="text-sm text-red-600 font-bold">{{ $listing?->end_date?->format('M d, Y') ?: 'To be announced' }}</p>
 </div>
 <div class="text-sm space-y-1">
-<p><span class="font-bold">Viewing:</span> Monday - Thursday: 09h00 - 16h00 | Friday: 09h00 - 12h00</p>
-<p><span class="font-bold">Location:</span> 22 Pepper Rd, Westlands, Nairobi, Kenya.</p>
+<p><span class="font-bold">Viewing:</span> {{ $listing?->viewing_days ?: 'By appointment' }}</p>
+<p><span class="font-bold">Location:</span> {{ $listing?->location ?: 'Nairobi, Kenya' }}</p>
 </div>
-<button class="w-full bg-bid-blue hover:bg-bid-dark text-white font-bold py-3 px-4 rounded mt-4 transition-colors" id="place-bid-trigger">
+<button type="button" wire:click="openBidModal" class="w-full bg-bid-blue hover:bg-bid-dark text-white font-bold py-3 px-4 rounded mt-4 transition-colors" id="place-bid-trigger">
             Place Bid
           </button>
+@if ($bidConfirmation)
+<p class="mt-3 text-sm font-semibold text-green-700" role="status">Bid amount entered: KES {{ $bidConfirmation }}</p>
+@endif
 <div class="grid grid-cols-2 gap-4 mt-6 text-xs border-t pt-4">
 <div>
 <p class="text-gray-500 uppercase">Views</p>
@@ -346,52 +349,29 @@ new class extends Component
 </footer>
 <!-- END: MainFooter -->
 <!-- BEGIN: BidModalOverlay -->
-<!-- Set to visible by default as requested to show the bidding interaction -->
-<div class="fixed inset-0 z-50 flex items-center justify-center modal-overlay p-4" id="bid-modal">
-<div class="bg-white w-full max-w-lg rounded-xl shadow-2xl overflow-hidden relative" data-purpose="bid-modal-container">
-<!-- Modal Close -->
-<button class="absolute top-4 right-4 text-gray-400 hover:text-gray-600" id="close-modal">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
-<div class="p-10 text-center">
-<h2 class="text-2xl font-semibold text-gray-700 mb-8">Enter Bid Amount</h2>
-<!-- Bid Input Form -->
-<div class="relative mb-8 group">
-<label class="absolute -top-2.5 left-6 bg-white px-2 text-xs font-bold text-bid-blue z-10" for="bid-amount">Amount</label>
-<input class="w-full h-14 px-6 text-xl font-medium border-2 border-bid-blue/30 rounded-lg focus:border-bid-blue focus:ring-0 text-center placeholder:text-gray-300" id="bid-amount" placeholder="Enter Amount" type="text"/>
-</div>
-<button class="w-full bg-bid-blue hover:bg-bid-dark text-white font-bold py-4 rounded-lg shadow-lg shadow-bid-blue/20 transition-all active:scale-[0.98]">
-          Place Bid
+@if ($showBidModal)
+<div class="fixed inset-0 z-50 flex items-center justify-center modal-overlay p-4" role="presentation" wire:click.self="closeBidModal">
+    <section class="bg-white w-full max-w-lg rounded-xl shadow-2xl overflow-hidden relative" data-purpose="bid-modal-container" role="dialog" aria-modal="true" aria-labelledby="bid-modal-title" wire:keydown.escape="closeBidModal">
+        <button type="button" wire:click="closeBidModal" aria-label="Close" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
         </button>
-<p class="mt-6 text-xs text-gray-400">By clicking "Place Bid", you agree to the terms of service and auction conditions.</p>
+        <form wire:submit="confirmBidAmount" class="p-10 text-center">
+            <h2 id="bid-modal-title" class="text-2xl font-semibold text-gray-700 mb-8">Enter Bid Amount</h2>
+            <div class="relative mb-4 group">
+                <label class="absolute -top-2.5 left-6 bg-white px-2 text-xs font-bold text-bid-blue z-10" for="bid-amount">Amount (KES)</label>
+                <input class="w-full h-14 px-6 text-xl font-medium border-2 border-bid-blue/30 rounded-lg focus:border-bid-blue focus:ring-0 text-center placeholder:text-gray-300" id="bid-amount" wire:model="bidAmount" min="0.01" step="0.01" placeholder="Enter amount" type="number" inputmode="decimal" required/>
+            </div>
+            @error('bidAmount')
+                <p class="mb-4 text-sm text-red-600" role="alert">{{ $message }}</p>
+            @enderror
+            <button type="submit" class="w-full bg-bid-blue hover:bg-bid-dark text-white font-bold py-4 rounded-lg shadow-lg shadow-bid-blue/20 transition-all active:scale-[0.98]">
+                Confirm Amount
+            </button>
+            <p class="mt-6 text-xs text-gray-400">Enter a positive amount. Confirming here does not submit or record a bid.</p>
+        </form>
+    </section>
 </div>
-</div>
-</div>
+@endif
 <!-- END: BidModalOverlay -->
-<script data-purpose="modal-functionality">
-    const modal = document.getElementById('bid-modal');
-    const openBtn = document.getElementById('place-bid-trigger');
-    const closeBtn = document.getElementById('close-modal');
-
-    // Show modal
-    openBtn.addEventListener('click', () => {
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    });
-
-    // Hide modal
-    closeBtn.addEventListener('click', () => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    });
-
-    // Close on outside click
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    });
-  </script>
 </body></html>
 </div>

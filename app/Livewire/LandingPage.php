@@ -11,6 +11,8 @@ class LandingPage extends Component
 
     public array $featuredListing = [];
 
+    public int $activeFeaturedIndex = 0;
+
     public array $trendingListings = [];
 
     public array $upcomingListings = [];
@@ -61,6 +63,27 @@ class LandingPage extends Component
         $this->upcomingListings = collect($this->listings)->where('status', 'upcoming')->values()->all();
         $this->endingListings = collect($this->listings)->where('status', 'ending')->values()->all();
         $this->savedListings = collect($this->listings)->where('status', 'saved')->values()->all();
+    }
+
+    public function setFeaturedSlide(int $index): void
+    {
+        if (! isset($this->trendingListings[$index])) {
+            return;
+        }
+
+        $this->activeFeaturedIndex = $index;
+        $this->featuredListing = $this->trendingListings[$index];
+    }
+
+    public function moveFeaturedSlide(int $direction): void
+    {
+        $count = count($this->trendingListings);
+
+        if ($count < 2) {
+            return;
+        }
+
+        $this->setFeaturedSlide(($this->activeFeaturedIndex + ($direction < 0 ? -1 : 1) + $count) % $count);
     }
 
     public function showListing($listingId): void

@@ -25,8 +25,9 @@ Route::get('/register', \App\Livewire\Register::class);
 Route::get('/otp', \App\Livewire\Otp::class);
 Route::get('/home', \App\Livewire\Home::class);
 Route::get('/listing', \App\Livewire\Property::class);
+Route::get('/listing/{id}', \App\Livewire\Property::class)->name('listing.show');
 Route::get('/bid', \App\Livewire\Bid::class);
-Route::get('/bid/{id}', \App\Livewire\Bid::class);
+Route::get('/bid/{id}', \App\Livewire\Bid::class)->name('bid.show');
 
 Route::get('/profile', function () {
     return view('profile');

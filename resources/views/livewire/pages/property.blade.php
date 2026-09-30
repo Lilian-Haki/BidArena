@@ -48,21 +48,29 @@ new class extends Component
 <main class="container-custom py-6">
 <!-- BEGIN: Breadcrumbs -->
 <nav class="text-xs text-[#1b75bb] mb-6 flex items-center gap-1">
-<a class="hover:underline" href="#">Home</a>
+<a class="hover:underline" href="{{ url('/') }}">Home</a>
 <span>&gt;</span>
-<a class="hover:underline" href="#">Trending Items</a>
+<a class="hover:underline" href="{{ url('/') }}">{{ ucfirst($listing->status ?: 'Listings') }}</a>
 <span>&gt;</span>
-<span class="text-gray-500">HSE-123-0985</span>
+<span class="text-gray-500">{{ $listing->property_document ?: 'HSE-'.str_pad((string) $listing->id, 4, '0', STR_PAD_LEFT) }}</span>
 </nav>
 <!-- END: Breadcrumbs -->
 <!-- BEGIN: Property Hero Section -->
 <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
 <!-- Image Gallery -->
 <div data-purpose="gallery-container">
-<div class="bg-gray-200 rounded-lg overflow-hidden mb-4 aspect-[4/3]">
+<div class="relative bg-gray-200 rounded-lg overflow-hidden mb-4 aspect-[4/3]">
+<img alt="{{ $listing->name ?: 'Property listing' }}" class="absolute inset-0 h-full w-full object-cover" src="{{ $listing->image ?: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80' }}"/>
 <img alt="Main Property Image" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC11atCj-zjTiMnuxm0p6J-VeM87HChheVEWWo_ibKjKsqZrIkwZNw5vnxdRWpnidUXt77d5sbElq0DJIzcEfHeC7oOOLCx0VgxxHL5-Z70Zm9Jg0Bx046uO3U5xT0B6UON4G2Jbp1gcjDWmw3fhOWANBgBveKDBAYNT5uj5N5L3h7xgC7FAwZDajqlc8DlsYnN_8U26zY10uBaW127xOpcostNEzF-lNCvrwfKX3P1a16Osgu25MNicUyqMF4amU3It59_IfVK6Ro"/>
 </div>
-<div class="grid grid-cols-5 gap-2">
+<div class="relative grid grid-cols-5 gap-2">
+<div class="absolute inset-0 grid grid-cols-5 gap-2">
+@foreach ($similarListings as $similarListing)
+<a href="{{ route('listing.show', $similarListing['id']) }}" class="overflow-hidden rounded hover:opacity-80">
+<img alt="{{ $similarListing['name'] }}" class="h-16 w-full object-cover" src="{{ $similarListing['image'] }}"/>
+</a>
+@endforeach
+</div>
 <img alt="thumb" class="rounded cursor-pointer border-2 border-[#1b75bb]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYsnrRep4UariP2dRm0GBTl1OuY1uNaeaTRbEbSd8M64t-__D3dxgJRgyCM0Sf3nKBC-HKvZT5G9X_wpupe5mtjpKLCl9eNmUB2x7xlJMybJaVGYizV0PxYiN5w7yIY7O9ktiIOYct22RMw19nxrCRWMi0uldOTwqv4YkAGBQ2QFVm08Fy3oqNMwfBWXPg6WfHmVTbU4OuTJ0Jog6ZAevazzxeQTVEzvcLe7wvquSbSaw4s15WaEEd8JInFSFc0cKjq6ICnuEPGf8"/>
 <img alt="thumb" class="rounded cursor-pointer hover:opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBglcyuRro0Z3mDKeAy72f3vjIdmjnTujgKikZaJGfEkJHVgUb23t7WJwSMPlvwmItzb7ZsNXflT1NxKlQtkZNf1uaj7yr2hKxNdWDqethXMC9JRs9QOUDJKQdMxvj1BUUmxaxVftRhFxQcL-gfQoKhKctgtOMMup6T5we6NCo7eCfsQl4rlLXPs-5CSeESHYPZL6lXlOoGX9WCCO4fU7zM5ojtP3Ywk7BfsrrQGC5O8dZsXpNyiGT3JhElpBdF_F1563xQbPHMI7M"/>
 <img alt="thumb" class="rounded cursor-pointer hover:opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASDR_Y0OV1DEOv7Eq7nvinXJts75GNF0Zea0NNNFVsdSyIDu39-Y8Fr9GLN3VPjFQAaSu4bCmHSCOKQBHnYfhCVHZsyr24JmtEMRnHPOmGnOJPdhMUJvF7TAqah9jVOR3ENbY1mxwUBrI1d_xSKSDsMk4swjaTHGGTRwIcy9qo7zNsv-IfH24w75AWcD9FAMHNcF85zLyktgfJlaP_qW5NVpXQO5fxN9XjfE1MleXmopMaEVmKuBC25-jdlJE3WTf35YYBER_K4Dw"/>
@@ -72,39 +80,45 @@ new class extends Component
 </div>
 <!-- Property Info -->
 <div class="flex flex-col">
-<h1 class="text-3xl font-bold mb-4">3 Bedroom Bungalow: Fully furnished, all ensuite. (HSE-123-0985)</h1>
+<h1 class="text-3xl font-bold mb-4">{{ $listing->name ?: 'Untitled Listing' }} ({{ $listing->property_document ?: 'HSE-'.str_pad((string) $listing->id, 4, '0', STR_PAD_LEFT) }})</h1>
 <div class="space-y-4 mb-8">
 <div>
 <span class="text-gray-500 block text-xs uppercase font-bold">Reserve Price</span>
-<span class="text-2xl font-bold">Kes. 15M <span class="text-[#1b75bb] text-sm font-normal">($150k)</span></span>
+<span class="text-2xl font-bold">{{ $listing->reserve_price ?: 'Reserve price unavailable' }}</span>
 </div>
 <div class="grid grid-cols-2 gap-4 text-sm">
 <div>
 <span class="text-gray-500 block text-xs uppercase font-bold">Closes:</span>
-<span class="text-red-600 font-semibold">8h 13m (Sep 05, 2024 02:15 PM EAT)</span>
+<span class="text-red-600 font-semibold">{{ $listing->end_date?->format('M d, Y') ?? 'To be announced' }}</span>
 </div>
 <div>
-<span class="text-gray-500 block text-xs uppercase font-bold">Viewing:</span>
-<p>Monday - Thursday: 08h00 - 16h00 | Friday: 08h00 - 13h00</p>
+<span class="text-gray-500 block text-xs uppercase font-bold">Auction Status:</span>
+<p>{{ $listing->viewing_days ?: 'Details to be announced' }}</p>
 </div>
 </div>
 <div>
 <span class="text-gray-500 block text-xs uppercase font-bold">Location:</span>
-<p>37 Peponi Rd, Westlands, Nairobi, Kenya.</p>
+<p>{{ $listing->location ?: 'Nairobi, Kenya' }}</p>
 </div>
 </div>
-<button class="w-full bg-[#1b75bb] text-white py-4 rounded font-bold text-lg hover:bg-[#155d95] transition-colors">
-          Book Viewing
-        </button>
+@if ($viewingConfirmation)
+<a href="{{ route('bid.show', $listing->id) }}" class="block w-full bg-[#1b75bb] text-white py-4 rounded font-bold text-lg hover:bg-[#155d95] transition-colors text-center">
+          Online Auction
+        </a>
+<p class="mt-3 text-sm font-semibold text-green-700" role="status">
+    Calendar invitation sent to {{ $viewingConfirmationEmail }} for {{ \Carbon\Carbon::parse($viewingConfirmation)->format('l, F j, Y') }}.
+</p>
+@else
+<button type="button" wire:click="openViewingModal" class="w-full bg-[#1b75bb] text-white py-4 rounded font-bold text-lg hover:bg-[#155d95] transition-colors">
+    Book Viewing
+</button>
+@endif
 <!-- Document Download -->
 <div class="mt-8 border-t pt-4">
 <h3 class="font-bold text-lg mb-2">Property Documents</h3>
 <div class="flex items-center justify-between p-3 bg-gray-100 rounded">
-<span class="text-sm font-medium">Land Reg</span>
-<a class="text-[#1b75bb] text-sm font-bold flex items-center gap-1" href="#">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-              View
-            </a>
+<span class="text-sm font-medium">Listing Reference</span>
+<span class="text-[#1b75bb] text-sm font-bold">{{ $listing->property_document ?: 'Not provided' }}</span>
 </div>
 </div>
 </div>
@@ -116,13 +130,11 @@ new class extends Component
 <section data-purpose="description">
 <h2 class="text-xl font-bold border-b pb-2 mb-4">Description</h2>
 <div class="grid grid-cols-2 gap-x-12 gap-y-2 mb-6 text-sm">
-<div class="flex justify-between border-b py-2"><span class="text-gray-500">Asset ID</span> <span>HSE-123-0985</span></div>
-<div class="flex justify-between border-b py-2"><span class="text-gray-500">Condition</span> <span>2 Years</span></div>
-<div class="flex justify-between border-b py-2"><span class="text-gray-500">Auction ID</span> <span>BABY32</span></div>
+<div class="flex justify-between border-b py-2"><span class="text-gray-500">Asset ID</span> <span>{{ $listing->property_document ?: 'HSE-'.str_pad((string) $listing->id, 4, '0', STR_PAD_LEFT) }}</span></div>
+<div class="flex justify-between border-b py-2"><span class="text-gray-500">Condition</span> <span>Not specified</span></div>
+<div class="flex justify-between border-b py-2"><span class="text-gray-500">Auction ID</span> <span>#{{ $listing->id }}</span></div>
 </div>
-<p class="text-gray-600 leading-relaxed text-sm">
-          Friendly blind fate free earn gradual party cloth approve note pack compute summer every welcome grave steady committee sound roast please attend separation leaf face modest kiss corn which bring drink waste bright fine brass burst loyalty receiving conscience bend sit ten commerce railroad cowardice than attractive what hand title fighter we descend proof interest king sudden bit cloud baggage cloud loose finger lay efficient saddle hair dine fix sentence disgust court weave rank provide extension allowance flag left some bottom fence inside thorough importance coast hollow thirst attack apology no must represent friendship pear spade nowadays disgust shock department.
-        </p>
+<p class="text-gray-600 leading-relaxed text-sm">{{ $listing->description ?: 'No description has been provided for this listing.' }}</p>
 <div class="flex gap-4 mt-4">
 <button class="text-sm flex items-center gap-1 text-gray-500 hover:text-black"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg> Print</button>
 <button class="text-sm flex items-center gap-1 text-gray-500 hover:text-black"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg> Share</button>
@@ -140,15 +152,15 @@ new class extends Component
 <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 text-sm">
 <div class="grid grid-cols-2">
 <span class="text-gray-500 font-bold">Seller:</span>
-<span>James Kiashia</span>
+<span>BidHub Admin</span>
 </div>
 <div class="grid grid-cols-2">
 <span class="text-gray-500 font-bold">Item Location:</span>
-<a class="text-[#1b75bb] underline" href="#">37 Peponi Rd, Westlands, Nairobi</a>
+<span>{{ $listing->location ?: 'Nairobi, Kenya' }}</span>
 </div>
 <div class="grid grid-cols-2">
 <span class="text-gray-500 font-bold">Contact:</span>
-<a class="text-[#1b75bb] underline" href="tel:+25471234567">+254 71234567</a>
+<span>Available on request</span>
 </div>
 </div>
 </section>
@@ -269,6 +281,86 @@ new class extends Component
 </section>
 <!-- END: Similar Items Section -->
 </main>
+
+@if ($showViewingModal)
+<div class="fixed inset-0 z-[110] flex items-center justify-center bg-gray-900/50 p-4" role="presentation" wire:click.self="closeViewingModal">
+  <section class="w-full max-w-md rounded-lg bg-white p-6 shadow-xl" role="dialog" aria-modal="true" aria-labelledby="viewing-modal-title" wire:keydown.escape="closeViewingModal">
+    <div class="mb-5 flex items-start justify-between gap-4">
+      <div>
+        <h2 id="viewing-modal-title" class="text-xl font-bold">Book a viewing</h2>
+        <p class="mt-1 text-sm text-gray-500">{{ $listing->name ?: 'Selected listing' }}</p>
+      </div>
+      <button type="button" wire:click="closeViewingModal" aria-label="Close" class="rounded p-1 text-2xl leading-none text-gray-500 hover:bg-gray-100">&times;</button>
+    </div>
+
+    @if ($this->viewingDateRangeAvailable())
+      <p class="mb-4 rounded border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900">
+        Available dates: <strong>{{ $listing->start_date->format('M j, Y') }} - {{ $listing->end_date->format('M j, Y') }}</strong>
+      </p>
+
+      <div class="mb-4 rounded border border-gray-200 p-3">
+        <div class="mb-3 flex items-center justify-between">
+          <button type="button" wire:click="previousCalendarMonth" @disabled(! $this->canGoToPreviousMonth()) aria-label="Previous month" class="rounded px-3 py-1 text-lg text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300">&lsaquo;</button>
+          <h3 class="font-semibold">{{ $this->calendarMonth()->format('F Y') }}</h3>
+          <button type="button" wire:click="nextCalendarMonth" @disabled(! $this->canGoToNextMonth()) aria-label="Next month" class="rounded px-3 py-1 text-lg text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300">&rsaquo;</button>
+        </div>
+        <div class="mb-1 grid grid-cols-7 text-center text-xs font-semibold text-gray-500">
+          @foreach (['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as $weekday)
+            <span class="py-2">{{ $weekday }}</span>
+          @endforeach
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-center text-sm">
+          @foreach ($this->calendarDays() as $calendarDay)
+            @if ($calendarDay['available'])
+              <button type="button" wire:click="selectViewingDate('{{ $calendarDay['date'] }}')" aria-pressed="{{ $viewingDate === $calendarDay['date'] ? 'true' : 'false' }}" class="aspect-square rounded-full font-semibold transition-colors {{ $viewingDate === $calendarDay['date'] ? 'bg-sky-700 text-white' : 'bg-sky-100 text-sky-900 ring-1 ring-sky-200 hover:bg-sky-200' }}">{{ $calendarDay['day'] }}</button>
+            @else
+              <span class="flex aspect-square items-center justify-center {{ $calendarDay['in_month'] ? 'text-gray-300' : 'text-gray-200' }}">{{ $calendarDay['day'] }}</span>
+            @endif
+          @endforeach
+        </div>
+      </div>
+
+      @error('viewingDate')
+        <p class="mb-3 text-sm text-red-600" role="alert">{{ $message }}</p>
+      @enderror
+
+      <button type="button" wire:click="confirmViewingDate" @disabled(! $viewingDate) class="w-full rounded bg-[#1b75bb] px-4 py-3 font-bold text-white hover:bg-[#155d95] disabled:cursor-not-allowed disabled:bg-gray-300">
+        Confirm date
+      </button>
+    @else
+      <p class="rounded border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        Viewing dates have not been set for this listing yet.
+      </p>
+    @endif
+  </section>
+</div>
+@endif
+
+@if ($showViewingEmailModal)
+<div class="fixed inset-0 z-[120] flex items-center justify-center bg-gray-900/50 p-4" role="presentation" wire:click.self="closeViewingEmailModal">
+  <section class="w-full max-w-md rounded-lg bg-white p-6 shadow-xl" role="dialog" aria-modal="true" aria-labelledby="viewing-email-title" wire:keydown.escape="closeViewingEmailModal">
+    <div class="mb-5 flex items-start justify-between gap-4">
+      <div>
+        <h2 id="viewing-email-title" class="text-xl font-bold">Add viewing to your calendar</h2>
+        <p class="mt-1 text-sm text-gray-600">{{ $listing->name ?: 'Selected listing' }}</p>
+      </div>
+      <button type="button" wire:click="closeViewingEmailModal" aria-label="Close" class="rounded p-1 text-2xl leading-none text-gray-500 hover:bg-gray-100">&times;</button>
+    </div>
+    <p class="mb-4 rounded border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900">
+      Viewing date: <strong>{{ \Carbon\Carbon::parse($viewingDate)->format('l, F j, Y') }}</strong>
+    </p>
+    <form wire:submit="scheduleViewing">
+      <label for="viewing-email" class="mb-2 block text-sm font-semibold text-gray-700">Email address</label>
+      <input id="viewing-email" type="email" wire:model="viewingEmail" autocomplete="email" required class="w-full rounded border border-gray-300 px-3 py-2 focus:border-sky-600 focus:ring-sky-600" placeholder="you@example.com" />
+      @error('viewingEmail')
+        <p class="mt-2 text-sm text-red-600" role="alert">{{ $message }}</p>
+      @enderror
+      <p class="mt-3 text-sm text-gray-500">We’ll email you a calendar invitation for this all-day viewing.</p>
+      <button type="submit" class="mt-5 w-full rounded bg-[#1b75bb] px-4 py-3 font-bold text-white hover:bg-[#155d95]">Schedule viewing</button>
+    </form>
+  </section>
+</div>
+@endif
 
 </body></html>
 </div>

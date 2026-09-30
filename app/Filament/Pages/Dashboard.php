@@ -6,7 +6,6 @@ use App\Models\Listings;
 use App\Models\User;
 use BackedEnum;
 use Filament\Pages\Page;
-use Illuminate\Support\Str;
 
 class Dashboard extends Page
 {
@@ -20,15 +19,17 @@ class Dashboard extends Page
 
     public int $userCount = 0;
 
-    public int $companyCount = 0;
+    public int $listingCount = 0;
 
     public int $runningAdsCount = 0;
 
-    public float $revenueCount = 0;
+    public float $reserveValue = 0;
 
-    public array $companies = [];
+    public array $listings = [];
 
     public string $activeFilter = 'all';
+
+    public string $searchTerm = '';
 
     public bool $showCreateForm = false;
 
@@ -61,26 +62,22 @@ class Dashboard extends Page
     public function refreshMetrics(): void
     {
         $this->userCount = User::query()->count();
-        $this->companyCount = Listings::query()->count();
-        $this->runningAdsCount = Listings::query()->whereIn('status', ['trending', 'upcoming', 'ending'])->count();
-        $this->revenueCount = Listings::query()->get()->reduce(function (float $total, Listings $listing): float {
+        $this->listingCount = Listings::query()->count();
+        $this->runningAdsCount = Listings::query()->whereIn('status', ['active', 'trending', 'upcoming', 'ending'])->count();
+        $this->reserveValue = Listings::query()->get()->reduce(function (float $total, Listings $listing): float {
             return $total + self::parseReservePrice($listing->reserve_price ?? '');
         }, 0.0);
 
-        $this->companies = Listings::query()->latest()->get()->map(function (Listings $listing): array {
+        $this->listings = Listings::query()->latest()->get()->map(function (Listings $listing): array {
             $status = strtolower((string) ($listing->status ?? 'active'));
-            $normalizedStatus = in_array($status, ['active', 'pending', 'suspended', 'closed']) ? ucfirst($status) : 'Active';
-            $companyId = '#'.strtoupper(Str::substr(md5((string) $listing->id), 0, 6));
 
             return [
                 'id' => $listing->id,
                 'name' => $listing->name ?: 'Untitled Listing',
-                'domain' => Str::slug($listing->location ?: 'listing', '-').'.com',
-                'company_id' => $companyId,
+                'property_document' => $listing->property_document ?: 'LIST-'.str_pad((string) $listing->id, 5, '0', STR_PAD_LEFT),
                 'location' => $listing->location ?: 'Location unavailable',
-                'status' => $normalizedStatus,
+                'status' => ucfirst($status),
                 'status_key' => $status,
-                'users' => $listing->viewing_days ? (int) preg_replace('/\D+/', '', (string) $listing->viewing_days) : 0,
                 'image' => $listing->image ?: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=80',
                 'start_date' => $listing->start_date ? $listing->start_date->format('Y-m-d') : null,
                 'end_date' => $listing->end_date ? $listing->end_date->format('Y-m-d') : null,
@@ -124,19 +121,35 @@ class Dashboard extends Page
         $this->refreshMetrics();
     }
 
-    public function getVisibleCompaniesProperty(): array
+    public function getVisibleListingsProperty(): array
     {
-        if ($this->activeFilter === 'all') {
-            return $this->companies;
-        }
+        $search = strtolower(trim($this->searchTerm));
 
-        return array_values(array_filter($this->companies, fn (array $company): bool => ($company['status_key'] ?? 'active') === $this->activeFilter));
+        return array_values(array_filter($this->listings, function (array $listing) use ($search): bool {
+            $matchesFilter = $this->activeFilter === 'all'
+                || ($listing['status_key'] ?? 'active') === $this->activeFilter;
+            $matchesSearch = $search === '' || str_contains(strtolower(implode(' ', [
+                $listing['name'],
+                $listing['property_document'],
+                $listing['location'],
+                $listing['status'],
+                $listing['reserve_price'],
+            ])), $search);
+
+            return $matchesFilter && $matchesSearch;
+        }));
     }
 
     protected static function parseReservePrice(?string $value): float
     {
         if (! is_string($value)) {
             return 0.0;
+        }
+
+        if (preg_match('/([0-9]+(?:\.[0-9]+)?)\s*([KM])\b/i', $value, $matches)) {
+            $multiplier = strtoupper($matches[2]) === 'M' ? 1_000_000 : 1_000;
+
+            return (float) $matches[1] * $multiplier;
         }
 
         $clean = preg_replace('/[^0-9.]+/', '', $value);

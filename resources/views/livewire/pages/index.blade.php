@@ -23,8 +23,9 @@
   </style>
 <!-- END: Scripts and Styles -->
 </head>
-<x-subheader></x-subheader>
-<x-header></x-header>
+<x-header>
+    <!-- <x-subheader></x-subheader> -->
+</x-header>
 
 <body class="bg-gray-100 text-gray-800 font-sans">
 <!-- BEGIN: MainHeader -->
@@ -32,23 +33,32 @@
 <!-- END: MainHeader -->
 <main class="container mx-auto px-4 py-6">
 <!-- BEGIN: HeroSection -->
+@if ($featuredListing)
 <section class="relative overflow-hidden h-[400px] mb-12" data-purpose="hero-slider">
-<img alt="Featured Listing" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLGTud3pH0Fj6CBTwmuraJ4IPu5XvLBKfnXDDnXNG2oxWdIQ8eVSwkKV1DXF5BNv0SHUz7GBONijvbkRHY8HXMtamDkm45JCymw5t9BDJE24nRpKZ3g8HWRtENCZDKqMzg1dlg5cGgo_hTcZ75g0pYQD1yT3QmJtiYeaRTP3PYgynIqSRkwl2ZKv7hhW4DTfY4llX_2tivDNvyyYOt5K_9hfFE5jOmU5xO9TAy6TPHZljFkGnLUWqweId8pudUK5TnG9g1JP2MFoo"/>
+<img alt="{{ $featuredListing['name'] }}" class="w-full h-full object-cover" src="{{ $featuredListing['image'] }}"/>
 <div class="absolute inset-0 hero-gradient flex flex-col justify-center px-12 text-white">
-<h2 class="text-3xl font-bold mb-2">3 BEDROOM APARTMENT<br/>KAHAWA WEST (HSE-B34-0045)</h2>
-<p class="text-xl mb-6">08 OCT, 2024 AT 3.45PM</p>
-<button class="w-fit bg-primary-blue hover:bg-secondary-blue px-6 py-2 rounded flex items-center gap-2 uppercase text-sm font-bold">
+<h2 class="text-3xl font-bold mb-2">{{ $featuredListing['name'] }}</h2>
+<p class="text-xl mb-6">{{ $featuredListing['location'] }} &middot; {{ $featuredListing['reserve_price'] }}</p>
+<a href="{{ route('listing.show', $featuredListing['id']) }}" class="w-fit bg-primary-blue hover:bg-secondary-blue px-6 py-2 rounded flex items-center gap-2 uppercase text-sm font-bold">
 <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path><path clip-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" fill-rule="evenodd"></path></svg>
           View More Details
-        </button>
+        </a>
 </div>
-<!-- Slider Dots -->
+@if (count($trendingListings) > 1)
+<button type="button" wire:click="moveFeaturedSlide(-1)" aria-label="Previous trending listing" class="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/40 p-3 text-white hover:bg-black/60">
+    <span aria-hidden="true">&#8592;</span>
+</button>
+<button type="button" wire:click="moveFeaturedSlide(1)" aria-label="Next trending listing" class="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-black/40 p-3 text-white hover:bg-black/60">
+    <span aria-hidden="true">&#8594;</span>
+</button>
 <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-<div class="w-3 h-3 bg-white rounded-full"></div>
-<div class="w-3 h-3 bg-white/50 rounded-full"></div>
-<div class="w-3 h-3 bg-white/50 rounded-full"></div>
+    @foreach ($trendingListings as $index => $listing)
+        <button type="button" wire:click="setFeaturedSlide({{ $index }})" aria-label="Show {{ $listing['name'] }}" aria-current="{{ $index === $activeFeaturedIndex ? 'true' : 'false' }}" class="h-3 w-3 rounded-full {{ $index === $activeFeaturedIndex ? 'bg-white' : 'bg-white/50' }}"></button>
+    @endforeach
 </div>
 </section>
+@endif
+@endif
 <!-- END: HeroSection -->
 
 <!-- Top Bar -->
@@ -91,74 +101,26 @@
         Trending Items
       </h3>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-<!-- Card 1 -->
+@forelse ($trendingListings as $listing)
 <div class="bg-white border border-gray-200 overflow-hidden" data-purpose="property-card">
 <div class="relative h-48">
-<img alt="House" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB6Kh8VQ-9DIi0IT6-bgy1L9cwhcpJObYiZyhKdJKwExuo4zTN7oiw1-cTIYX3P1cjf50L2fRpoZ7osfyl1tB83exLfWhuRitCENCkRXnvHOlpTfrAlExqrRHGGKnw2IVPtNNsfjPACwPp7k63UDDCu-ko0CllKH3uNKbcfoVV0woEaxn9AmUwg2gRZrqwnKi_G7OIBd2EuQ6mcHXu8P6R-UxGbqxypR1vlXrk0DuOWPfh17k35284AdCxVpxPV-qSnzp4CoddPR0"/>
-<button class="absolute top-2 right-2 p-1.5 bg-white/80 rounded-full hover:bg-white text-gray-600">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
+<img alt="{{ $listing['name'] }}" class="w-full h-full object-cover" src="{{ $listing['image'] }}"/>
 </div>
 <div class="p-4">
-<span class="text-red-600 text-xs font-bold block mb-1">3 Days Left</span>
-<h4 class="font-bold text-sm line-clamp-2 mb-2">3 Bedroom Bungalow, own compound, all ensuite</h4>
-<p class="text-xs font-semibold text-gray-500 mb-1">Kitisuru, Nairobi, Kenya</p>
-<h3 class="text-xs font-semibold">Start: 3rd Oct, 2024<br/></h3>
-<h3 class="text-xs font-semibold mb-3">End: 5th Oct, 2024</h3>
-<button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800">
+<span class="text-red-600 text-xs font-bold block mb-1">{{ $listing['days_left'] }}</span>
+<h4 class="font-bold text-sm line-clamp-2 mb-2">{{ $listing['name'] }}</h4>
+<p class="text-xs font-semibold text-gray-500 mb-1">{{ $listing['location'] }}</p>
+<h3 class="text-xs font-semibold">Start: {{ $listing['start_date'] }}<br/></h3>
+<h3 class="text-xs font-semibold mb-3">End: {{ $listing['end_date'] }} &middot; {{ $listing['reserve_price'] }}</h3>
+<a href="{{ route('listing.show', $listing['id']) }}" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800">
 <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path><path clip-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" fill-rule="evenodd"></path></svg>
               MORE DETAILS
-            </button>
+                        </a>
 </div>
 </div>
-<!-- Card 2 (Repeated for Layout) -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="relative h-48">
-<img alt="House" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoUDBGKopv45f6-VilqKCgpZNZgK_kk12L73JEmnvsACymkgtbuK-KTBs8nj1TPjK5hrrEmOWSJkoJJ6sWN17sQmNeAM3E7nw7lZMPviyI6eJdZukpMsWuxmphYW73zBBBcPniYMxsw0KifGPOD0i-mxaBBWWEKDFTDW6IP3nIZUwDSf3d0xomu0diGmkl63hERhpcxC4oc9pHuYFZflEIDNxJvSkmF2KPC-6q0VmorhQDQRGMEoj28rkcuC1MdRYOkbFe2JuJNLQ"/>
-<button class="absolute top-2 right-2 p-1.5 bg-white/80 rounded-full hover:bg-white text-gray-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
-</div>
-<div class="p-4">
-<span class="text-red-600 text-xs font-bold block mb-1">2 Days Left</span>
-<h4 class="font-bold text-sm line-clamp-2 mb-2">4 Bedroom Bungalow, fully furnished, all ensuite</h4>
-<p class="text-xs text-gray-500 mb-4">Thika, Kiambu, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 5th Oct, 2024</p>
-<button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
-              More Details
-            </button>
-</div>
-</div>
-<!-- Card 3 -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="relative h-48">
-<img alt="Car" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOcTG_5Tyfis2kx69CDfdd0c9gfhjZnGpXlUJcITkrR1Zml1_h61nxg5xdntVWK6mn6MfCf6Ef6drsQgk_1bcfOCFmOXJNWrs3n_iCPzmyrQGdKHd2SBV2hlMjXkc7xXvm2i3tMzYepIv3sR7fFFv04b5N8UUHPHKx1AbzDNMPta1tvf5qvQ6zVQHcMb5oOF0AXfzodDkJ37oN0sJOfDFli4VN8qZAZ4TF_pjAYNxXpr2xU6TDoXou42cpEPJfaMZRmqXZ4uactZY"/>
-<button class="absolute top-2 right-2 p-1.5 bg-white/80 rounded-full hover:bg-white text-gray-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
-</div>
-<div class="p-4">
-<span class="text-red-600 text-xs font-bold block mb-1">5 Days Left</span>
-<h4 class="font-bold text-sm line-clamp-2 mb-2">2017 Land Cruiser, manual, petrol, sunroof, absolute</h4>
-<p class="text-xs text-gray-500 mb-4">Milimani, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 8th Oct, 2024</p>
-<button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
-              More Details
-            </button>
-</div>
-</div>
-<!-- Card 4 -->
-<div class="bg-white rounded border border-gray-200 overflow-hidden card-shadow group">
-<div class="relative h-48">
-<img alt="House" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCkpvNBj3rs1kltQFq6e4Rx4ZmSXmUiRVKZ7zTk37L4mFK20iVzNXMHyAjFIwPbgmg9H4X_4nt8CQKRRb9R6P84jk53P6uSE4i8A7faYj_wszMOX4To8VhQrkwTGEP8vn6fGbt-yS3AsoVle1lX1BFRbbzrv84zLJZvWK76f-0xhHYYOj5oVqbXk13jGFqA5T7y3uozztdHKSyWHl4DV8_xrO13w4xpcl3NSzST9R7SDYZXNfijWVKnGlDi9_6aIF4OPEolgBDQio"/>
-<button class="absolute top-2 right-2 p-1.5 bg-white/80 rounded-full hover:bg-white text-gray-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></button>
-</div>
-<div class="p-4">
-<span class="text-red-600 text-xs font-bold block mb-1">7 Days Left</span>
-<h4 class="font-bold text-sm line-clamp-2 mb-2">3 Bedroom Bungalow, own compound, all ensuite</h4>
-<p class="text-xs text-gray-500 mb-4">Kitisuru, Nairobi, Kenya<br/>Start: 3rd Oct, 2024<br/>End: 10th Oct, 2024</p>
-<button class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
-              More Details
-            </button>
-</div>
-</div>
+@empty
+        <p class="text-sm text-gray-600">No trending listings are available right now.</p>
+@endforelse
 </div>
 </section>
 <!-- END: PropertyListingGrid -->
@@ -191,10 +153,10 @@
                             <p class="text-xs text-gray-500 mb-4">{{ $listing['subtitle'] }}<br/>Start: {{ $listing['start_date'] }}<br/>End: {{ $listing['end_date'] }}</p>
                         </div>
                         <div>
-                            <button type="button" wire:click="showListing({{ $listing['id'] }})" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
+                            <a href="{{ route('listing.show', $listing['id']) }}" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
                                 <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
                                 MORE DETAILS
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -216,10 +178,10 @@
                     <span class="text-red-600 text-xs font-bold block mb-1">{{ $listing['days_left'] }}</span>
                     <h4 class="font-bold text-sm line-clamp-2 mb-2">{{ $listing['title'] }}</h4>
                     <p class="text-xs text-gray-500 mb-4">{{ $listing['subtitle'] }}<br/>Start: {{ $listing['start_date'] }}<br/>End: {{ $listing['end_date'] }}</p>
-                    <button type="button" wire:click="showListing({{ $listing['id'] }})" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
+                    <a href="{{ route('listing.show', $listing['id']) }}" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
                         <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
                         MORE DETAILS
-                    </button>
+                    </a>
                 </div>
             </div>
         @endforeach
@@ -251,10 +213,10 @@
                     <span class="text-red-600 text-xs font-bold block mb-1">{{ $listing['days_left'] }}</span>
                     <h4 class="font-bold text-sm line-clamp-2 mb-2">{{ $listing['title'] }}</h4>
                     <p class="text-xs text-gray-500 mb-4">{{ $listing['subtitle'] }}<br/>Start: {{ $listing['start_date'] }}<br/>End: {{ $listing['end_date'] }}</p>
-                    <button type="button" wire:click="showListing({{ $listing['id'] }})" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
+                    <a href="{{ route('listing.show', $listing['id']) }}" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
                         <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
                         MORE DETAILS
-                    </button>
+                    </a>
                 </div>
             </div>
         @endforeach
