@@ -5,3 +5,4 @@
 <a class="hover:text-brand-teal" href="#">Tenders</a>
 <a class="hover:text-brand-teal" href="#">Contact Us</a>
 </div>
+<!-- END: Top Bar -->

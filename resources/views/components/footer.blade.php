@@ -13,9 +13,9 @@
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5">
 <!-- Reach Us -->
-<div data-purpose="footer-column">
-<h3 class="footer-heading text-[20px]">Reach us</h3>
-<ul class="space-y-4">
+<div class=" gap-3">
+<h3 class="font-bold text-[20px]">Reach us</h3>
+<ul class="space-y-4 gap-3">
 <li class="flex items-start gap-3">
 <svg class="h-5 w-5 mt-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
 <span class="text-[18px]">+254 758 497 753</span>
@@ -31,26 +31,26 @@
 </ul>
 </div>
 <!-- Company -->
-<div data-purpose="footer-column flex flex-col">
-<h3 class="footer-heading text-[20px]">Company</h3>
-<a class="footer-link" href="#">About</a>
-<a class="footer-link" href="#">Contact</a>
-<a class="footer-link" href="#">Blogs</a>
+<div CLASS="flex flex-col gap-4">
+<h3 class="font-bold text-[20px]">Company</h3>
+<a class="text-[18px]" href="#">About</a>
+<a class="text-[18px]" href="#">Contact</a>
+<a class="text-[18px]" href="#">Blogs</a>
 </div>
 <!-- Legal -->
-<div data-purpose="footer-column">
-<h3 class="footer-heading text-[20px]">Legal</h3>
-<a class="footer-link" href="#">Privacy Policy</a>
-<a class="footer-link" href="#">Terms &amp; Services</a>
-<a class="footer-link" href="#">Terms of Use</a>
-<a class="footer-link" href="#">Refund Policy</a>
+<div class="flex flex-col gap-4">
+<h3 class="font-bold text-[20px]">Legal</h3>
+<a class="text-[18px]" href="#">Privacy Policy</a>
+<a class="text-[18px]" href="#">Terms &amp; Services</a>
+<a class="text-[18px]" href="#">Terms of Use</a>
+<a class="text-[18px]" href="#">Refund Policy</a>
 </div>
 <!-- Quick Links -->
-<div data-purpose="footer-column">
-<h3 class="footer-heading text-[20px]">Quick Links</h3>
-<a class="footer-link" href="#">Services</a>
-<a class="footer-link" href="#">Downloads</a>
-<a class="footer-link" href="#">Forum</a>
+<div class="flex flex-col gap-4">
+<h3 class="font-bold text-[20px]">Quick Links</h3>
+<a class="text-[18px]" href="#">Services</a>
+<a class="text-[18px]" href="#">Downloads</a>
+<a class="text-[18px]" href="#">Forum</a>
 </div>
 <!-- Newsletter -->
 <div class="w-full">

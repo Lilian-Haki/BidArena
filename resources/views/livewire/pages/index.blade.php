@@ -38,7 +38,7 @@
 <img alt="{{ $featuredListing['name'] }}" class="w-full h-full object-cover" src="{{ $featuredListing['image'] }}"/>
 <div class="absolute inset-0 hero-gradient flex flex-col justify-center px-12 text-white">
 <h2 class="text-3xl font-bold mb-2">{{ $featuredListing['name'] }}</h2>
-<p class="text-xl mb-6">{{ $featuredListing['location'] }} &middot; {{ $featuredListing['reserve_price'] }}</p>
+<p class="text-xl mb-6">{{ $featuredListing['location'] }} &middot;</p>
 <a href="{{ route('listing.show', $featuredListing['id']) }}" class="w-fit bg-primary-blue hover:bg-secondary-blue px-6 py-2 rounded flex items-center gap-2 uppercase text-sm font-bold">
 <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path><path clip-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" fill-rule="evenodd"></path></svg>
           View More Details
@@ -111,7 +111,7 @@
 <h4 class="font-bold text-sm line-clamp-2 mb-2">{{ $listing['name'] }}</h4>
 <p class="text-xs font-semibold text-gray-500 mb-1">{{ $listing['location'] }}</p>
 <h3 class="text-xs font-semibold">Start: {{ $listing['start_date'] }}<br/></h3>
-<h3 class="text-xs font-semibold mb-3">End: {{ $listing['end_date'] }} &middot; {{ $listing['reserve_price'] }}</h3>
+<h3 class="text-xs font-semibold mb-3">End: {{ $listing['end_date'] }}</h3>
 <a href="{{ route('listing.show', $listing['id']) }}" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800">
 <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path><path clip-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" fill-rule="evenodd"></path></svg>
               MORE DETAILS
@@ -125,15 +125,60 @@
 </section>
 <!-- END: PropertyListingGrid -->
 <!-- BEGIN: BannerSection -->
-<section class="mb-12 bg-primary-blue rounded-lg overflow-hidden relative min-h-[160px] flex items-center px-12" data-purpose="cta-banner">
-<div class="z-10 text-white">
-<h3 class="text-4xl font-bold mb-2 italic">Own your<br/>dream home<br/>today!</h3>
-<p class="text-sm mb-4">Great deals for your money.</p>
-<button class="bg-white text-primary-blue px-6 py-2 rounded-full text-xs font-bold hover:bg-gray-100 transition-colors">Register Now</button>
-</div>
-<!-- Decorative House Image -->
-<img alt="House graphic" class="absolute right-12 bottom-0 h-40 object-contain mix-blend-screen opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByMZ1CrqQcj4Wo98WHHPJj3JMvkyGzCY2YDoXD-73_pX3HVG5Rgp942S57qSGDYkrGUfxweMSeFLWgi-d9eXj-iN3mymccPEVJ47l7v0qQQiCF9c8v-2_jjHXQF1oCQiHEUhN6cwUoCybYTVAJTbfekaQP7eHxWpGqwLwLWMVFdq2BFCzMJ1XGIsZPb7-x9hbDFB_5Ol1KxH_QRx-vAaydbSZyeTbpYS4qVacZS_W9xLX8lnT8FyDXx17teMOZUlL_8NxapMyZbl8"/>
-<div class="absolute bottom-2 left-4 text-[10px] text-white/50">*Terms &amp; Conditions apply</div>
+<section 
+  class="mb-12 relative overflow-hidden min-h-[280px] lg:min-h-[320px] flex flex-col lg:flex-row items-center justify-between px-8 lg:px-14 py-8 bg-gradient-to-r from-[#1d7ca6] via-[#8cc2db] to-[#f4f8fa]" 
+  data-purpose="cta-banner"
+>
+  <!-- Top Right Website URL -->
+  <div class="hidden sm:block absolute top-4 right-6 text-xs text-slate-600 font-medium z-20">
+    www.agilebidhub.co.ke
+  </div>
+
+  <!-- Left Group: Logo + Tilted Headline -->
+  <div class="z-10 flex flex-col sm:flex-row items-center gap-6 lg:gap-10 text-center sm:text-left">
+    <!-- Logo -->
+    <div class="shrink-0">
+      <img 
+        alt="Agile Bid Hub Logo" 
+        class="bottom-0 left-0 h-24 w-auto object-contain" 
+        src="{{ asset('/assets/images/logo.png') }}"
+      />
+    </div>
+
+    <!-- Main Headline (Slightly rotated to match mockup) -->
+    <div class="text-white -rotate-3 transform">
+      <h3 class="text-4xl lg:text-7xl font-bold text-center leading-tight tracking-tight drop-shadow-sm">
+        Own your<br/>dream home<br/>today!
+      </h3>
+    </div>
+  </div>
+
+  <!-- Center Group: Subtitle + Register Button -->
+  <div class="z-10 flex flex-col items-center text-center my-6 lg:my-0 lg:mr-56 xl:mr-96">
+    <p class="text-slate-700 text-base lg:text-lg font-medium mb-4">
+      Great deals for your money.
+    </p>
+    <button 
+      type="button"
+      class="bg-[#1b759e] hover:bg-[#155d7e] text-white px-8 py-3 rounded-sm text-sm font-semibold shadow-sm transition-colors"
+    >
+      Register Now
+    </button>
+  </div>
+
+  <!-- Bottom Right House & Hand Graphic -->
+  <div class="lg:absolute lg:bottom-0 lg:right-0 pointer-events-none flex justify-end w-full lg:w-auto mt-2 lg:mt-0">
+    <img 
+      alt="House graphic" 
+      class="h-56 sm:h-64 lg:h-[290px] xl:h-[315px] w-auto object-contain object-right-bottom" 
+      src="{{ asset('/assets/images/images.png') }}"
+    />
+  </div>
+
+  <!-- Bottom Left Terms -->
+  <div class="absolute bottom-3 left-6 text-[11px] text-slate-700/80 z-20">
+    *Terms &amp; Conditions Apply
+  </div>
 </section>
 <!-- END: BannerSection -->
 <!-- BEGIN: UpcomingAuctions -->
@@ -154,7 +199,7 @@
                         </div>
                         <div>
                             <a href="{{ route('listing.show', $listing['id']) }}" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
-                                <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path><path clip-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" fill-rule="evenodd"></path></svg>
                                 MORE DETAILS
                             </a>
                         </div>
@@ -179,7 +224,7 @@
                     <h4 class="font-bold text-sm line-clamp-2 mb-2">{{ $listing['title'] }}</h4>
                     <p class="text-xs text-gray-500 mb-4">{{ $listing['subtitle'] }}<br/>Start: {{ $listing['start_date'] }}<br/>End: {{ $listing['end_date'] }}</p>
                     <a href="{{ route('listing.show', $listing['id']) }}" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
-                        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path><path clip-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" fill-rule="evenodd"></path></svg>
                         MORE DETAILS
                     </a>
                 </div>
@@ -189,17 +234,64 @@
 </section>
 <!-- END: EndingSoon -->
 
-<!-- BEGIN: LiveAuctionBanner -->
-<section class="mb-12 bg-primary-blue rounded-lg overflow-hidden relative min-h-[160px] flex items-center px-12" data-purpose="cta-live-banner">
-<div class="z-10 text-white">
-<h3 class="text-4xl font-bold mb-2 italic">Bid online<br/>with<br/>live Auction</h3>
-<p class="text-sm mb-4">Great deals for your money.</p>
-<button class="bg-white text-primary-blue px-6 py-2 rounded-full text-xs font-bold hover:bg-gray-100 transition-colors">Register Now</button>
-</div>
-<img alt="House graphic" class="absolute right-12 bottom-0 h-40 object-contain mix-blend-screen opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6LTi5M67gNuDV0a6jsTNVaNlSKL539J5UksJ2ov8Fg-E2kQH_Wb-k5YPRbXvcHXOGivCXTM-C5xg-sBn8Ff-0n1UxD4NsjrPvqJMo-I11MFwpxF1VjFw9vBWZnLEpzzpdxngivBP4T9iGH98fcA-V6sD3I87XFPO-GSoWAVyZkda0czM_ShI2YVtUP6VkhjunrIJb835UnrbBrbT1A3HwX7sBQp7LrzC0TMKI9X7vcsvSZU7iUMTM37oCNjX6OtmpXoUX5PA2qYI"/>
-<div class="absolute bottom-2 left-4 text-[10px] text-white/50">*Terms &amp; Conditions apply</div>
+ <!-- BEGIN: BannerSection -->
+<section 
+  class="mb-12 relative overflow-hidden min-h-[280px] lg:min-h-[320px] flex flex-col lg:flex-row items-center justify-between px-8 lg:px-14 py-8 bg-gradient-to-r from-[#1d7ca6] via-[#8cc2db] to-[#f4f8fa]" 
+  data-purpose="cta-banner"
+>
+  <!-- Top Right Website URL -->
+  <div class="hidden sm:block absolute top-4 right-6 text-xs text-slate-600 font-medium z-20">
+    www.agilebidhub.co.ke
+  </div>
+
+  <!-- Left Group: Logo + Tilted Headline -->
+  <div class="z-10 flex flex-col sm:flex-row items-center gap-6 lg:gap-10 text-center sm:text-left">
+    <!-- Logo -->
+    <div class="shrink-0">
+      <img 
+        alt="Agile Bid Hub Logo" 
+        class="bottom-0 left-0 h-24 w-auto object-contain" 
+        src="{{ asset('/assets/images/logo.png') }}"
+      />
+    </div>
+
+    <!-- Main Headline (Slightly rotated to match mockup) -->
+    <div class="text-white -rotate-3 transform">
+      <h3 class="text-4xl lg:text-7xl font-bold text-center leading-tight tracking-tight drop-shadow-sm">
+        Bid Online<br/>With<br/>Live Auction
+      </h3>
+    </div>
+  </div>
+
+  <!-- Center Group: Subtitle + Register Button -->
+  <div class="z-10 flex flex-col items-center text-center my-6 lg:my-0 lg:mr-56 xl:mr-96">
+    <p class="text-slate-700 text-base lg:text-lg font-medium mb-4">
+      Great deals for your money.
+    </p>
+    <button 
+      type="button"
+      class="bg-[#1b759e] hover:bg-[#155d7e] text-white px-8 py-3 rounded-sm text-sm font-semibold shadow-sm transition-colors"
+    >
+      Register Now
+    </button>
+  </div>
+
+  <!-- Bottom Right House & Hand Graphic -->
+  <div class="lg:absolute lg:bottom-0 lg:right-0 pointer-events-none flex justify-end w-full lg:w-auto mt-2 lg:mt-0">
+    <img 
+      alt="House graphic" 
+      class="h-56 sm:h-64 lg:h-[290px] xl:h-[315px] w-auto object-contain object-right-bottom" 
+      src="{{ asset('/assets/images/images.png') }}"
+    />
+  </div>
+
+  <!-- Bottom Left Terms -->
+  <div class="absolute bottom-3 left-6 text-[11px] text-slate-700/80 z-20">
+    *Terms &amp; Conditions Apply
+  </div>
 </section>
-<!-- END: LiveAuctionBanner -->
+<!-- END: BannerSection -->
+
 <!-- BEGIN: SavedForLater -->
 <section class="mb-12">
     <h3 class="text-2xl font-bold mb-6">Saved for later</h3>
@@ -214,7 +306,7 @@
                     <h4 class="font-bold text-sm line-clamp-2 mb-2">{{ $listing['title'] }}</h4>
                     <p class="text-xs text-gray-500 mb-4">{{ $listing['subtitle'] }}<br/>Start: {{ $listing['start_date'] }}<br/>End: {{ $listing['end_date'] }}</p>
                     <a href="{{ route('listing.show', $listing['id']) }}" class="w-full bg-gray-700 text-white py-2 text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-800 uppercase">
-                        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path><path clip-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" fill-rule="evenodd"></path></svg>
                         MORE DETAILS
                     </a>
                 </div>
