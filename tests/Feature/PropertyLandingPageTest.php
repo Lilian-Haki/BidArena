@@ -5,6 +5,7 @@ use App\Livewire\Bid;
 use App\Livewire\Property;
 use App\Mail\ViewingCalendarInvite;
 use App\Models\Listings;
+use App\Models\User;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
 use Database\Seeders\HomepageListingsSeeder;
@@ -75,6 +76,22 @@ it('links homepage listings to their detail pages', function () {
     }
 });
 
+it('keeps the landing page public and requires authentication for listing and bid pages', function () {
+    $listing = Listings::create(['name' => 'Private Listing Details']);
+
+    $this->get('/')
+        ->assertOk();
+
+    $this->get('/listing')
+        ->assertRedirect(route('login'));
+    $this->get(route('listing.show', $listing->id))
+        ->assertRedirect(route('login'));
+    $this->get('/bid')
+        ->assertRedirect(route('login'));
+    $this->get(route('bid.show', $listing->id))
+        ->assertRedirect(route('login'));
+});
+
 it('shows the selected listing on the property detail page', function () {
     $listing = Listings::create([
         'name' => 'Riverside Family Home',
@@ -83,6 +100,8 @@ it('shows the selected listing on the property detail page', function () {
         'reserve_price' => 'KES 10,000,000',
         'status' => 'ending',
     ]);
+
+    $this->actingAs(User::factory()->create());
 
     $this->get(route('listing.show', $listing->id))
         ->assertOk()
@@ -126,6 +145,8 @@ it('limits viewing date selection to the listing date range', function () {
         ->assertSet('viewingConfirmation', '2026-10-10')
         ->assertSet('viewingConfirmationEmail', 'viewer@example.com')
         ->assertSee('Online Auction')
+        ->assertSee('Calendar invitation sent to viewer@example.com')
+        ->assertDontSee('AB6AXuBA1B6crsfYIbNWAO_wmZMcUfGm9a4CDRQDGpCyIGuxuUvz55OqSyDm9S3gk2HL0B0p0GNgMlYZ_VFX2VXxZ_l9RMJw0cHWXUVMc0EdAxfVN9WM7FBkDk0F4V-snacWCAfHIRbj0dmzU12kJh7dNUB9E53QhhWMz3aylIUzcz-nscFU0EOpUKY1PfUYY1NXH89-8ds8pl6bwcPHDoSrktN5B8ei7Bou9NhzgAUPLG2JYuBFXUl53G-J7ncA0Ni9ZNEhpKKg2Aes1XQ')
         ->assertSee(route('bid.show', $listing->id), false);
 
     Mail::assertSent(ViewingCalendarInvite::class, fn (ViewingCalendarInvite $mail): bool =>
@@ -142,14 +163,18 @@ it('limits viewing date selection to the listing date range', function () {
 
 it('opens the selected auction and validates a bid amount', function () {
     $listing = Listings::create([
+        'image' => 'https://example.test/selected-auction-listing.jpg',
         'name' => 'Auction Page Listing',
         'reserve_price' => 'KES 10,000,000',
         'status' => 'upcoming',
     ]);
 
+    $this->actingAs(User::factory()->create());
+
     $this->get(route('bid.show', $listing->id))
         ->assertOk()
-        ->assertSee($listing->name);
+        ->assertSee($listing->name)
+        ->assertSee($listing->image, false);
 
     Livewire::test(Bid::class, ['id' => $listing->id])
         ->call('openBidModal')

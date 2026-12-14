@@ -23,9 +23,9 @@ new class extends Component
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       color: #333;
     }
-    h1, h2, h3 {
+    /* h1, h2, h3 {
       color: #1a202c;
-    }
+    } */
   </style>
 <style data-purpose="layout-adjustments">
     .container-custom {
@@ -43,11 +43,11 @@ new class extends Component
 </head>
 <x-subheader></x-subheader>
 <x-header></x-header>
-<body class="bg-gray-50">
+<body>
 
 <main class="container-custom py-6">
 <!-- BEGIN: Breadcrumbs -->
-<nav class="text-xs text-[#1b75bb] mb-6 flex items-center gap-1">
+<nav class="text-xs text-[#1b75bb] mb-6 flex items-center gap-1 mt-4">
 <a class="hover:underline" href="{{ url('/') }}">Home</a>
 <span>&gt;</span>
 <a class="hover:underline" href="{{ url('/') }}">{{ ucfirst($listing->status ?: 'Listings') }}</a>
@@ -129,7 +129,7 @@ new class extends Component
 <!-- Description Section -->
 <section data-purpose="description">
 <h2 class="text-xl font-bold border-b pb-2 mb-4">Description</h2>
-<div class="grid grid-cols-2 gap-x-12 gap-y-2 mb-6 text-sm">
+<div class="grid grid-cols-1 gap-x-12 gap-y-2 mb-6 text-sm">
 <div class="flex justify-between border-b py-2"><span class="text-gray-500">Asset ID</span> <span>{{ $listing->property_document ?: 'HSE-'.str_pad((string) $listing->id, 4, '0', STR_PAD_LEFT) }}</span></div>
 <div class="flex justify-between border-b py-2"><span class="text-gray-500">Condition</span> <span>Not specified</span></div>
 <div class="flex justify-between border-b py-2"><span class="text-gray-500">Auction ID</span> <span>#{{ $listing->id }}</span></div>
@@ -149,16 +149,16 @@ new class extends Component
 <!-- Seller Information Section -->
 <section data-purpose="seller-info">
 <h2 class="text-xl font-bold border-b pb-2 mb-4">Seller Information</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 text-sm">
-<div class="grid grid-cols-2">
-<span class="text-gray-500 font-bold">Seller:</span>
+<div class="grid grid-cols-1 md:grid-cols-1 gap-y-4 text-sm">
+<div class="grid grid-cols-2 border-b">
+<span class="text-gray-500 font-bold ">Seller:</span>
 <span>BidHub Admin</span>
 </div>
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2 border-b">
 <span class="text-gray-500 font-bold">Item Location:</span>
 <span>{{ $listing->location ?: 'Nairobi, Kenya' }}</span>
 </div>
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2 border-b">
 <span class="text-gray-500 font-bold">Contact:</span>
 <span>Available on request</span>
 </div>
@@ -362,5 +362,7 @@ new class extends Component
 </div>
 @endif
 
-</body></html>
+</body>
+<x-footer></x-footer>
+</html>
 </div>

@@ -62,20 +62,23 @@ new class extends Component
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 <!-- Property Visuals -->
 <section>
-<img alt="Main Property Image" class="w-full main-image rounded-sm shadow-sm border border-gray-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA1B6crsfYIbNWAO_wmZMcUfGm9a4CDRQDGpCyIGuxuUvz55OqSyDm9S3gk2HL0B0p0GNgMlYZ_VFX2VXxZ_l9RMJw0cHWXUVMc0EdAxfVN9WM7FBkDk0F4V-snacWCAfHIRbj0dmzU12kJh7dNUB9E53QhhWMz3aylIUzcz-nscFU0EOpUKY1PfUYY1NXH89-8ds8pl6bwcPHDoSrktN5B8ei7Bou9NhzgAUPLG2JYuBFXUl53G-J7ncA0Ni9ZNEhpKKg2Aes1XQ"/>
+<img alt="{{ $listing?->name ?: 'Property listing' }}" class="w-full main-image rounded-sm shadow-sm border border-gray-200" src="{{ $listing?->image ?: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80' }}"/>
 <div class="grid grid-cols-4 gap-2 mt-2">
-<img alt="Thumb 1" class="w-full thumb-image border border-gray-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA1B6crsfYIbNWAO_wmZMcUfGm9a4CDRQDGpCyIGuxuUvz55OqSyDm9S3gk2HL0B0p0GNgMlYZ_VFX2VXxZ_l9RMJw0cHWXUVMc0EdAxfVN9WM7FBkDk0F4V-snacWCAfHIRbj0dmzU12kJh7dNUB9E53QhhWMz3aylIUzcz-nscFU0EOpUKY1PfUYY1NXH89-8ds8pl6bwcPHDoSrktN5B8ei7Bou9NhzgAUPLG2JYuBFXUl53G-J7ncA0Ni9ZNEhpKKg2Aes1XQ"/>
-<img alt="Thumb 2" class="w-full thumb-image border border-gray-200 opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA1B6crsfYIbNWAO_wmZMcUfGm9a4CDRQDGpCyIGuxuUvz55OqSyDm9S3gk2HL0B0p0GNgMlYZ_VFX2VXxZ_l9RMJw0cHWXUVMc0EdAxfVN9WM7FBkDk0F4V-snacWCAfHIRbj0dmzU12kJh7dNUB9E53QhhWMz3aylIUzcz-nscFU0EOpUKY1PfUYY1NXH89-8ds8pl6bwcPHDoSrktN5B8ei7Bou9NhzgAUPLG2JYuBFXUl53G-J7ncA0Ni9ZNEhpKKg2Aes1XQ"/>
-<img alt="Thumb 3" class="w-full thumb-image border border-gray-200 opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA1B6crsfYIbNWAO_wmZMcUfGm9a4CDRQDGpCyIGuxuUvz55OqSyDm9S3gk2HL0B0p0GNgMlYZ_VFX2VXxZ_l9RMJw0cHWXUVMc0EdAxfVN9WM7FBkDk0F4V-snacWCAfHIRbj0dmzU12kJh7dNUB9E53QhhWMz3aylIUzcz-nscFU0EOpUKY1PfUYY1NXH89-8ds8pl6bwcPHDoSrktN5B8ei7Bou9NhzgAUPLG2JYuBFXUl53G-J7ncA0Ni9ZNEhpKKg2Aes1XQ"/>
-<img alt="Thumb 4" class="w-full thumb-image border border-gray-200 opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA1B6crsfYIbNWAO_wmZMcUfGm9a4CDRQDGpCyIGuxuUvz55OqSyDm9S3gk2HL0B0p0GNgMlYZ_VFX2VXxZ_l9RMJw0cHWXUVMc0EdAxfVN9WM7FBkDk0F4V-snacWCAfHIRbj0dmzU12kJh7dNUB9E53QhhWMz3aylIUzcz-nscFU0EOpUKY1PfUYY1NXH89-8ds8pl6bwcPHDoSrktN5B8ei7Bou9NhzgAUPLG2JYuBFXUl53G-J7ncA0Ni9ZNEhpKKg2Aes1XQ"/>
+<img alt="{{ $listing?->name ?: 'Property listing' }}" class="w-full thumb-image border border-gray-200" src="{{ $listing?->image ?: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80' }}"/>
+<img alt="{{ $listing?->name ?: 'Property listing' }}" class="w-full thumb-image border border-gray-200 opacity-70" src="{{ $listing?->image ?: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80' }}"/>
+<img alt="{{ $listing?->name ?: 'Property listing' }}" class="w-full thumb-image border border-gray-200 opacity-70" src="{{ $listing?->image ?: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80' }}"/>
+<img alt="{{ $listing?->name ?: 'Property listing' }}" class="w-full thumb-image border border-gray-200 opacity-70" src="{{ $listing?->image ?: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80' }}"/>
 </div>
-<div class="mt-8 border-t pt-4">
-<h3 class="text-lg font-bold mb-2">Property Documents</h3>
-<div class="flex justify-between items-center text-sm text-gray-600">
-<span>Land Map</span>
-<a class="text-bid-blue flex items-center gap-1" href="#"><svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path><path clip-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" fill-rule="evenodd"></path></svg> View</a>
+
+<!-- Document Download -->
+<div class="mt-8 border-t pt-4 mb-2">
+<h3 class="font-bold text-lg mb-2 border-b">Property Documents</h3>
+<div class="flex items-center justify-between p-3 border-b">
+<span class="text-sm font-medium">Land Reg</span>
+<span class="text-[#1b75bb] text-sm font-bold">{{ $listing->property_document ?: 'Not provided' }}</span>
 </div>
 </div>
+
 </section>
 <!-- Property Info & Bidding Details -->
 <section>
@@ -132,50 +135,62 @@ new class extends Component
 </div>
 </section>
 </div>
-<!-- Description & Details -->
-<section class="mt-12 bg-white p-6 border rounded-sm shadow-sm">
-<h2 class="text-xl font-bold mb-4">Description</h2>
-<div class="grid grid-cols-2 gap-x-12 gap-y-2 text-sm mb-6 max-w-2xl">
-<span class="text-gray-500 uppercase font-semibold text-[10px]">Asset ID</span>
-<span class="font-medium">HSE-123-0985</span>
-<span class="text-gray-500 uppercase font-semibold text-[10px]">Condition</span>
-<span class="font-medium">7 Years</span>
-<span class="text-gray-500 uppercase font-semibold text-[10px]">Auction ID</span>
-<span class="font-medium">210214</span>
+<!-- BEGIN: Detailed Sections -->
+<div class="space-y-12">
+<!-- Description Section -->
+<section data-purpose="description">
+<h2 class="text-xl font-bold border-b pb-2 mb-4">Description</h2>
+<div class="grid grid-cols-1 gap-x-12 gap-y-2 mb-6 text-sm">
+<div class="flex justify-between border-b py-2"><span class="text-gray-500">Asset ID</span> <span>{{ $listing->property_document ?: 'HSE-'.str_pad((string) $listing->id, 4, '0', STR_PAD_LEFT) }}</span></div>
+<div class="flex justify-between border-b py-2"><span class="text-gray-500">Condition</span> <span>Not specified</span></div>
+<div class="flex justify-between border-b py-2"><span class="text-gray-500">Auction ID</span> <span>#{{ $listing->id }}</span></div>
 </div>
-<p class="text-sm text-gray-700 leading-relaxed">
-        Friendly blind hide fact dark gradual party cloth approve next park composite summer early welcome grave steady committee sound next please animal expansion land face ranked bias seen editor bang drink smoke bright line blues burnt loyalty morning conscience bend air ion commerce railroad cowardice than attractive what bond this frighten we dreamed proof internal long sudden bit about luggage sized lower finger lay allowed visible bear also fix sentence shaped court move mark provide exercise allowance flag left some bottom fence inside through importance coast hollow thirst attack apology so stand exponent friendship year spade nowadays disgust shock department.
-      </p>
-<div class="mt-6 flex gap-4 text-xs font-semibold text-gray-600">
-<button class="flex items-center gap-1 hover:text-bid-blue"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg> Print</button>
-<button class="flex items-center gap-1 hover:text-bid-blue"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg> Share</button>
+<p class="text-gray-600 leading-relaxed text-sm">{{ $listing->description ?: 'No description has been provided for this listing.' }}</p>
+<div class="flex gap-4 mt-4">
+<button class="text-sm flex items-center gap-1 text-gray-500 hover:text-black"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg> Print</button>
+<button class="text-sm flex items-center gap-1 text-gray-500 hover:text-black"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg> Share</button>
 </div>
 </section>
-<!-- Q&A and Seller Info -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
-<section class="bg-white p-6 border rounded-sm">
-<h2 class="text-xl font-bold mb-2">Q &amp; A</h2>
-<p class="text-xs text-gray-500 mb-4">Have a question or looking to schedule an appointment?</p>
-<button class="text-xs font-bold border border-bid-blue text-bid-blue px-4 py-2 rounded hover:bg-bid-light transition-colors">Ask your question</button>
+<!-- Q&A Section -->
+<section data-purpose="qa">
+<h2 class="text-xl font-bold border-b pb-2 mb-4">Q &amp; A</h2>
+<p class="text-sm text-gray-600 mb-4">Have a question or looking to schedule an appointment?</p>
+<button class="border-2 border-[#1b75bb] text-[#1b75bb] px-6 py-2 rounded font-bold hover:bg-blue-50 transition-colors">Ask your question</button>
 </section>
-<section class="bg-white p-6 border rounded-sm">
-<h2 class="text-xl font-bold mb-4">Seller Information</h2>
-<div class="space-y-3 text-sm">
-<div class="flex justify-between">
-<span class="text-gray-500 uppercase text-[10px] font-bold">Seller</span>
-<span class="font-medium">James Kimotho</span>
+<!-- Seller Information Section -->
+<section data-purpose="seller-info">
+<h2 class="text-xl font-bold border-b pb-2 mb-4">Seller Information</h2>
+<div class="grid grid-cols-1 md:grid-cols-1 gap-y-4 text-sm">
+<div class="grid grid-cols-2 border-b">
+<span class="text-gray-500 font-bold ">Seller:</span>
+<span>BidHub Admin</span>
 </div>
-<div class="flex justify-between">
-<span class="text-gray-500 uppercase text-[10px] font-bold">Main Location</span>
-<a class="text-blue-500 hover:underline" href="#">Off Pepper Rd, Westlands, Nairobi</a>
+<div class="grid grid-cols-2 border-b">
+<span class="text-gray-500 font-bold">Item Location:</span>
+<span>{{ $listing->location ?: 'Nairobi, Kenya' }}</span>
 </div>
-<div class="flex justify-between">
-<span class="text-gray-500 uppercase text-[10px] font-bold">Contact</span>
-<a class="text-blue-500 hover:underline" href="tel:+25471234567">+254 71234567</a>
+<div class="grid grid-cols-2 border-b">
+<span class="text-gray-500 font-bold">Contact:</span>
+<span>Available on request</span>
 </div>
 </div>
 </section>
+<!-- Payment Section -->
+<section data-purpose="payment-info">
+<h2 class="text-xl font-bold border-b pb-2 mb-4">Payment</h2>
+<p class="text-sm text-gray-600 uppercase font-bold mb-2">PAYMENT: If you are the winning bidder, you will facilitate payment by referring to the <a class="text-[#1b75bb] underline" href="#">My Bids</a> section of your account.</p>
+<p class="text-xs text-gray-500 leading-relaxed">
+          Auctions will close on TUESDAY. Payment in full is due not later than six (6) full business days from the time and date of the close of the auction and must be made electronically via the payment methods are listed above.
+        </p>
+</section>
+<!-- Additional Information Section -->
+<section data-purpose="additional-info">
+<h2 class="text-xl font-bold border-b pb-2 mb-4">Additional Information</h2>
+<p class="text-xs text-gray-500 mb-2">First time bidding? Please review our <a class="text-[#1b75bb] underline" href="#">Terms and Conditions</a>.</p>
+<p class="text-xs text-gray-500">For further assistance please review our <a class="text-[#1b75bb] underline" href="#">Frequently Asked Questions</a>.</p>
+</section>
 </div>
+<!-- END: Detailed Sections -->
 <!-- Bid History -->
 <section class="mt-12">
 <h2 class="text-xl font-bold mb-4">Bid History</h2>
@@ -287,67 +302,6 @@ new class extends Component
 </section>
 </main>
 <!-- END: ContentArea -->
-<!-- BEGIN: MainFooter -->
-<footer class="bg-bid-dark text-white mt-16 pt-12 pb-6">
-<div class="max-w-7xl mx-auto px-4">
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
-<!-- Brand -->
-<div class="lg:col-span-2">
-<div class="flex items-center gap-2 mb-6">
-<div class="bg-white p-1.5 rounded">
-<svg class="w-8 h-8 text-bid-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</div>
-<span class="font-bold text-3xl tracking-tight">AGILE <span class="font-light text-xl">Bid Hub</span></span>
-</div>
-<div class="space-y-4 text-sm text-gray-300">
-<div class="flex items-center gap-3">
-<svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-<span>+254 758 497 753</span>
-</div>
-<div class="flex items-center gap-3">
-<svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-<span>info@agilebidhub.com</span>
-</div>
-<div class="flex items-start gap-3">
-<svg class="w-5 h-5 text-gray-400 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-<span>P.O Box 26345-00100 GPO,<br/>Nairobi, Kenya.</span>
-</div>
-</div>
-</div>
-<!-- Links -->
-<div class="space-y-4">
-<h4 class="font-bold uppercase tracking-wider text-xs">Company</h4>
-<ul class="text-sm space-y-2 text-gray-400">
-<li><a class="hover:text-white" href="#">About</a></li>
-<li><a class="hover:text-white" href="#">Contact</a></li>
-<li><a class="hover:text-white" href="#">Blogs</a></li>
-</ul>
-</div>
-<div class="space-y-4">
-<h4 class="font-bold uppercase tracking-wider text-xs">Legal</h4>
-<ul class="text-sm space-y-2 text-gray-400">
-<li><a class="hover:text-white" href="#">Privacy Policy</a></li>
-<li><a class="hover:text-white" href="#">Terms &amp; Services</a></li>
-<li><a class="hover:text-white" href="#">Terms of Use</a></li>
-<li><a class="hover:text-white" href="#">Refund Policy</a></li>
-</ul>
-</div>
-<!-- Newsletter -->
-<div class="space-y-4">
-<h4 class="font-bold uppercase tracking-wider text-xs">Join Our Newsletter</h4>
-<div class="flex">
-<input class="bg-bid-dark/50 border border-gray-600 px-3 py-2 text-sm rounded-l focus:ring-1 focus:ring-bid-blue w-full" placeholder="Your email address" type="email"/>
-<button class="bg-bid-blue text-white px-4 py-2 text-xs font-bold rounded-r">Subscribe</button>
-</div>
-<p class="text-[10px] text-gray-400 italic">* We'll send you weekly updates for your better bid management.</p>
-</div>
-</div>
-<div class="pt-8 border-t border-gray-800 text-center text-xs text-gray-500">
-        © 2024 Agile Bid Hub. All Rights Reserved.
-      </div>
-</div>
-</footer>
-<!-- END: MainFooter -->
 <!-- BEGIN: BidModalOverlay -->
 @if ($showBidModal)
 <div class="fixed inset-0 z-50 flex items-center justify-center modal-overlay p-4" role="presentation" wire:click.self="closeBidModal">
@@ -373,5 +327,7 @@ new class extends Component
 </div>
 @endif
 <!-- END: BidModalOverlay -->
-</body></html>
+</body>
+<x-footer></x-footer>
+</html>
 </div>

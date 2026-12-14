@@ -6,6 +6,8 @@ use App\Livewire\Otp;
 use App\Livewire\Register;
 use App\Livewire\Home;
 use App\Livewire\Bid;
+use App\Livewire\Faq;
+use App\Livewire\Terms;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Response;
@@ -20,14 +22,18 @@ Route::get('/assets/images/{file}', function ($file) {
 	}
 	return Response::file($path);
 });
-Route::get('/login', \App\Livewire\Login::class);
+Route::get('/login', \App\Livewire\Login::class)->name('login');
 Route::get('/register', \App\Livewire\Register::class);
 Route::get('/otp', \App\Livewire\Otp::class);
 Route::get('/home', \App\Livewire\Home::class);
-Route::get('/listing', \App\Livewire\Property::class);
-Route::get('/listing/{id}', \App\Livewire\Property::class)->name('listing.show');
-Route::get('/bid', \App\Livewire\Bid::class);
-Route::get('/bid/{id}', \App\Livewire\Bid::class)->name('bid.show');
+Route::middleware('auth')->group(function () {
+	Route::get('/listing', \App\Livewire\Property::class);
+	Route::get('/listing/{id}', \App\Livewire\Property::class)->name('listing.show');
+	Route::get('/bid', \App\Livewire\Bid::class);
+	Route::get('/bid/{id}', \App\Livewire\Bid::class)->name('bid.show');
+});
+Route::get('/terms-and-conditions', Terms::class)->name('terms');
+Route::get('/faq', Faq::class)->name('faq');
 
 Route::get('/profile', function () {
     return view('profile');

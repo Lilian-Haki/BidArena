@@ -167,7 +167,7 @@ class Register extends Component
 <!-- Consent Footer Box -->
 <div class="mt-12 bg-gray-100 rounded-lg p-8 flex flex-col items-center text-center">
 <p class="text-[11px] text-gray-500 max-w-2xl mb-8 leading-relaxed">
-            By clicking the "I Agree to the User Agreement" button, you are bound to the <a class="underline font-medium" href="#">User Agreement</a>. If you disagree with the terms and conditions of this User Agreement, you may not complete your account registration, gain access, or otherwise use the Sites or the Services.
+            By clicking the "I Agree to the User Agreement" button, you are bound to the <a class="underline font-medium" href="{{ route('terms') }}" wire:navigate>User Agreement</a>. If you disagree with the terms and conditions of this User Agreement, you may not complete your account registration, gain access, or otherwise use the Sites or the Services.
           </p>
 <div class="flex flex-wrap justify-center gap-4">
 <button class="px-8 py-2 border border-brand-teal text-brand-teal rounded text-sm font-semibold hover:bg-[#9cd0e2]  hover:text-white transition-colors" type="button">I Disagree</button>
